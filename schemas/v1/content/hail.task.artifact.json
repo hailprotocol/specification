@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.task.artifact.json",
+  "title": "hail.task.artifact content",
+  "type": "object",
+  "required": [
+    "taskId",
+    "artifact"
+  ],
+  "properties": {
+    "taskId": {
+      "$ref": "../common.json#/$defs/taskId"
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "artifactId",
+        "parts"
+      ],
+      "properties": {
+        "artifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parts": {
+          "$ref": "../common.json#/$defs/parts"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "append": {
+      "type": "boolean"
+    },
+    "lastChunk": {
+      "type": "boolean"
+    }
+  }
+}

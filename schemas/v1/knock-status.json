@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/knock-status.json",
+  "title": "Knock status (202 answer and GET /_hail/federation/v1/knock/{knockId})",
+  "description": "A blocked knock is reported as declined. The word block never leaves the server (spec/08).",
+  "type": "object",
+  "required": [
+    "knockId",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "knockId": {
+      "$ref": "common.json#/$defs/opaque"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "expired"
+      ]
+    },
+    "answer": {
+      "enum": [
+        "accept",
+        "acceptModified",
+        "acceptOnce",
+        "decline"
+      ]
+    },
+    "grantId": {
+      "$ref": "common.json#/$defs/grantId"
+    },
+    "grantedScopes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.json#/$defs/scope"
+      }
+    },
+    "conversation": {
+      "$ref": "common.json#/$defs/conversationId"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "accepted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "answer",
+          "grantedScopes"
+        ],
+        "properties": {
+          "answer": {
+            "enum": [
+              "accept",
+              "acceptModified",
+              "acceptOnce"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "declined"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer": {
+            "const": "decline"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "grantId"
+              ]
+            },
+            {
+              "required": [
+                "grantedScopes"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "expired"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "answer"
+              ]
+            },
+            {
+              "required": [
+                "grantId"
+              ]
+            },
+            {
+              "required": [
+                "grantedScopes"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

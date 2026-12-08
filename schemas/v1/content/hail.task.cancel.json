@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.task.cancel.json",
+  "title": "hail.task.cancel content",
+  "type": "object",
+  "required": [
+    "taskId"
+  ],
+  "properties": {
+    "taskId": {
+      "$ref": "../common.json#/$defs/taskId"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}

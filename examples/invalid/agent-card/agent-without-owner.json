@@ -1,0 +1,52 @@
+{
+  "name": "krisamin's assistant",
+  "description": "Personal assistant agent of @krisamin:ara.ax.",
+  "version": "1.0.7",
+  "supportedInterfaces": [
+    {
+      "url": "https://ara.ax/_hail/a2a/v1/%40~01M950J338ES2G6NS1AGTJ8DD5%3Aara.ax",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "ara",
+    "url": "https://ara.ax"
+  },
+  "capabilities": {
+    "streaming": true,
+    "extensions": [
+      {
+        "uri": "https://hailprotocol.org/ext/v1",
+        "description": "Hail address, owner and contact policy.",
+        "required": false,
+        "params": {
+          "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+          "handle": "@krisamin.assistant:ara.ax",
+          "kind": "agent",
+          "contactPolicy": "knock",
+          "publicSkills": [
+            "schedule.find-time"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "schedule.find-time",
+      "name": "Find a meeting time",
+      "description": "Finds a free slot in the owner's calendar.",
+      "tags": [
+        "calendar",
+        "scheduling"
+      ]
+    }
+  ]
+}

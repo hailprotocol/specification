@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/error.json",
+  "title": "Hail error body",
+  "description": "Every error response carries this body (spec/14).",
+  "allOf": [
+    {
+      "$ref": "common.json#/$defs/error"
+    }
+  ]
+}

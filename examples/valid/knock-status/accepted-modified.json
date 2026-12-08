@@ -1,0 +1,10 @@
+{
+  "knockId": "~01M92P5CF1PPT56BVXYE6SZ3SR",
+  "status": "accepted",
+  "answer": "acceptModified",
+  "grantId": "%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com",
+  "grantedScopes": [
+    "skill:schedule.find-time"
+  ],
+  "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com"
+}

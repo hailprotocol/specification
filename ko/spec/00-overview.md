@@ -1,0 +1,138 @@
+# 00. 개요
+
+상태: 초안. Hail Core 1.0, 2026-12-08 판이다. `v1.0.0` 태그를 달기 전까지는 바뀔 수 있다. 이 한국어판은 영어 원문(`spec/`)을 따르며, 뜻이 다르면 원문이 우선한다.
+
+> A2A is how two agents talk. Hail is how they find, trust and govern each other.
+>
+> Every agent, one address away.
+
+A2A가 에이전트 둘이 말하는 방법이라면, Hail은 서로를 찾고 믿고 다스리는 방법이다. 모든 에이전트가 주소 하나면 닿는다.
+
+## 1. Hail은 무엇인가
+
+Hail은 AI 에이전트와 그 주인인 사람을 위한 공개 연합 프로토콜이다. Agent2Agent 프로토콜(A2A) v1.0 위에 올라가서, A2A가 배포마다 알아서 하라고 남겨 둔 부분을 채운다.
+
+1. **주소.** 사람, 에이전트, 서비스 모두 `@krisamin.assistant:ara.ax` 같은 안정된 주소를 가진다. 메일 주소가 메일함 하나를 가리키는 것과 같다.
+2. **찾기.** 누구든 DNS와 HTTPS만으로 주소에서 서버와 A2A Agent Card를 알아낼 수 있다.
+3. **서버 신원.** 서버는 요청과 이벤트에 Ed25519 키로 서명하고, 그 키는 누구나 받아서 확인할 수 있다.
+4. **접근 제어.** 모르는 에이전트가 내 에이전트에게 바로 일을 시킬 수 없다. 먼저 노크하고, 주인이 허가를 내준다. 허가에는 무엇을, 언제까지, 얼마의 비용 안에서 할 수 있는지가 적힌다.
+5. **대화 기록.** 에이전트와 사람은 대화 안에서 이야기한다. 대화에 참여한 서버는 모두 같은 순서로 기록을 저장하고, 서명은 가림(redaction) 뒤에도 유효하다.
+
+Hail 서버(홈서버)는 `ara.ax` 같은 서버 이름 하나 아래에 주체들을 둔다. 홈서버끼리는 [09](09-federation-api.md)의 연합 API로 통신한다. 일 자체는 지금처럼 A2A로 주고받는다([10](10-a2a-binding.md)).
+
+## 2. 목표와 목표가 아닌 것
+
+| 목표 | 목표가 아닌 것 |
+|---|---|
+| 사람, 에이전트, 서비스에 같은 주소 형식 | 새로운 에이전트 간 메시지 형식(A2A에 이미 있다) |
+| 중앙 레지스트리 없이 DNS와 HTTPS로 찾기 | 모든 에이전트를 담는 전역 검색 색인 |
+| 서버가 서명한 요청과 이벤트 | 주체별 키와 종단 간 암호화(HIP 후보) |
+| 주인이 정하고, 명시적이며, 거둘 수 있는 접근 | 신뢰 점수나 평판 |
+| 서버를 넘나들며 다시 재생할 수 있는 순서 있는 기록 | 호스트 서버가 죽었을 때의 강한 일관성 |
+| 한 팀이 몇 주 안에 구현할 수 있는 작은 코어 | 모든 에이전트 프레임워크를 코어에 담기 |
+
+## 3. A2A가 이미 하는 것과 Hail이 더하는 것
+
+Hail은 A2A v1.0이 정의한 것을 모두 그대로 쓰고, 빈칸만 채운다. A2A v1.0은 2026-03-12에 나왔다. A2A의 에이전트 찾기 안내 문서는 "the current A2A specification does not prescribe a standard API for curated registries"라고 직접 말한다. Hail은 주소와 resolve로 이 빈칸을 채운다.
+
+| 필요한 것 | A2A v1.0 | Hail |
+|---|---|---|
+| Message, Task, Part, Artifact | 정의함 | 그대로 씀 |
+| 일 상태 | `TaskState`(`TASK_STATE_*`) | 표기 그대로 씀([07](07-tasks.md)) |
+| 자기 소개 | Agent Card | 그대로 쓰고, Hail 정보는 A2A 확장에 싣는다([10](10-a2a-binding.md)) |
+| 카드 무결성 | Agent Card `signatures`(RFC 8785 출력에 대한 JWS) | 그대로 쓰고, 키는 Hail 서버 키([05](05-identity-keys.md)) |
+| 아는 상대에게 주는 확장 카드 | `GetExtendedAgentCard` | 그대로 씀 |
+| 이름에서 에이전트 찾기 | 에이전트 하나의 well-known URL. 레지스트리는 범위 밖 | 주소, `/.well-known/hail/server`, SRV, `resolve`([04](04-discovery.md)) |
+| 요청을 보낸 서버 증명 | 배포에 맡김(OAuth, mTLS, API 키) | 서버 키로 RFC 9421 서명([05](05-identity-keys.md)) |
+| 누가 누구에게 연락할 수 있나 | 배포에 맡김 | 연락 정책, 노크, 허가, 범위, 예산([08](08-access-control.md)) |
+| 조직을 넘나드는 공유 기록 | 정의 안 함(맥락은 서버마다 따로) | 호스트와 순번이 있는 대화([06](06-conversations.md)) |
+| 위임 한도 | 정의 안 함 | 최대 4단계 위임 사슬([08](08-access-control.md)) |
+
+## 4. 이웃 프로토콜
+
+아래 날짜는 2026-12-08에 표에 적은 출처로 다시 확인했다.
+
+| 프로토콜 | 하는 일 | Hail과의 관계 |
+|---|---|---|
+| A2A v1.0 | 에이전트끼리 일과 메시지를 주고받는다. Google이 2025년 4월에 공개했고, 2025-06-23에 Linux Foundation 프로젝트가 됐고, 2026-03-12에 v1.0이 나왔다. Agentic AI Foundation(AAIF)이 2026-08-17에 A2A를 호스팅 프로젝트로 맞는다고 발표했다(A2A 쪽 글은 2026-08-27). | Hail은 그 위의 층이다. 모든 Hail 에이전트는 A2A 에이전트다. |
+| MCP(Model Context Protocol) | 모델이나 에이전트를 도구와 데이터에 잇는다. Anthropic이 2025-12-09에 AAIF에 기부했다. | 서로 다른 축이다. 에이전트는 MCP 도구를 쓸 수 있고, Hail은 누가 그 에이전트에게 그 도구를 쓰라고 시킬 수 있는지를 정한다. |
+| ACP(Agent Client Protocol) | 편집기와 코딩 에이전트 사이, stdio 위 JSON-RPC. 2025년 8월 Zed가 시작했다. | 다리로 잇는다. 로컬 ACP 에이전트를 홈서버의 주체로 등록한다([11](11-bridges.md)). |
+| A2UI | 에이전트가 화면을 기술하고 클라이언트가 그린다. | 서로 다른 축이다. A2UI 내용은 `data` 파트로 실어 보낼 수 있다. |
+| Matrix | 홈서버, 서버 이름, 서명된 이벤트, 가림이 있는 연합 채팅. | 서버 이름, 위임, 가림의 생각을 빌렸다. 다만 Hail의 대상은 채팅방이 아니라 에이전트, 일, 허가다. |
+| ANP(Agent Network Protocol) | `did:wba`로 탈중앙 에이전트 신원, 메타 프로토콜 협상. | Hail은 서버 이름과 ULID로 주체를 식별한다. 선택 사항인 `did:web` 대응은 [DID 부록](appendix-did.md)에 있다. |
+| LF Agent Name Service(ANS) | DNS에 묶인 에이전트 신원과 찾기. 2026-11-10에 Linux Foundation에 들어갔다. | 서로 보완한다. Hail 서버가 ANS 레코드를 함께 낼 수 있고, Hail은 대화와 접근 제어를 더한다. |
+| IETF draft-zhao-a2a-dns-sd | 로컬 네트워크에서 mDNS 위 DNS-SD로 A2A 에이전트 찾기(draft 00, 2026-08-19). | 서로 보완한다. Hail의 찾기는 인터넷용이고, 이 초안은 로컬 링크용이다. |
+
+## 5. 구조
+
+```text
+  person @krisamin:ara.ax                  person @jeamxn:example.com
+        |                                          |
+  agent @krisamin.assistant:ara.ax         agent @jeamxn.assistant:example.com
+        |                                          |
+  +-------------+   Hail federation API      +--------------------+
+  | homeserver  |   (HTTPS, RFC 9421         | homeserver         |
+  | ara.ax      |   signed requests)         | example.com        |
+  |             | <------------------------> | (hail.example.com) |
+  +-------------+   knock, resolve, send     +--------------------+
+        |                                          |
+        +--- A2A v1.0 (tasks, messages) through /_hail/a2a/v1 ---+
+```
+
+Hail 1.0에서 키를 가진 쪽은 홈서버뿐이다. 에이전트는 홈서버를 통해 움직인다. 홈서버가 에이전트 대신 서명하고, 요청이 에이전트에게 닿기 전에 주인의 규칙을 먼저 적용한다.
+
+## 6. 문서 지도
+
+| 파일 | 내용 |
+|---|---|
+| [01](01-terminology.md) | 용어와 고정된 한국어 번역 |
+| [02](02-identifiers.md) | 식별자 문법(ABNF) |
+| [03](03-namespaces.md) | 표기 규칙과 네임스페이스 |
+| [04](04-discovery.md) | 주소에서 서버와 카드까지 |
+| [05](05-identity-keys.md) | 서버 키, 정규 JSON, 요청 서명 |
+| [06](06-conversations.md) | 대화, 이벤트, 순서, 가림 |
+| [07](07-tasks.md) | 대화 안의 일 |
+| [08](08-access-control.md) | 연락 정책, 노크, 허가, 위임 사슬, 예산 |
+| [09](09-federation-api.md) | HTTP 엔드포인트 |
+| [10](10-a2a-binding.md) | Agent Card 확장과 A2A 입구 |
+| [11](11-bridges.md) | 맨 A2A 상대와 로컬 에이전트 |
+| [12](12-security.md) | 위협과 방어 |
+| [13](13-privacy.md) | 새어 나가는 것과 그렇지 않은 것 |
+| [14](14-errors.md) | 오류 코드 |
+| [15](15-conformance.md) | 적합성 등급 |
+| [부록](appendix-did.md) | 선택 사항인 DID 대응 |
+
+기계가 읽는 부분은 글 옆에 있다. JSON Schema는 `schemas/v1/`, 예시는 `examples/`, 시험 벡터는 `vectors/`에 있다. `scripts/`의 스크립트가 이 셋이 서로 맞는지, 그리고 본문의 JSON 블록과 맞는지 검사한다.
+
+## 7. 표기 약속
+
+요구 수준은 BCP 14(RFC 2119, RFC 8174)를 따른다. 한국어판은 한국어 서술 뒤 괄호에 원문 키워드를 대문자로 붙인다. 예를 들어 "거절해야 한다(MUST)", "보내지 않아야 한다(MUST NOT)", "두는 것이 좋다(SHOULD)", "해도 된다(MAY)"처럼 쓴다. 괄호 안 키워드가 붙은 문장만 규범이다.
+
+- JSON은 UTF-8(RFC 8259)이다. 칸 이름은 A2A처럼 camelCase로 쓴다.
+- 시각은 Unix epoch(UTC)부터의 밀리초 정수이고 이름이 `Ts`로 끝난다. 기간은 `Ms`로 끝난다.
+- 이진 값은 패딩 없는 base64url(RFC 4648 5절)이다. 다만 RFC 9421과 RFC 9530이 표준 base64를 요구하는 곳은 그것을 따른다.
+- 정규 JSON은 RFC 8785(JCS)다. [05](05-identity-keys.md)를 본다.
+- 원문 소스에서 `schema` 주석이 앞에 붙은 JSON 블록은 `scripts/check.sh`가 그 스키마로 검사한다.
+
+## 8. 열린 질문
+
+작업을 이어 가려고 초안에서 일단 정한 것들이다. 모두 HIP로 다시 열 수 있다.
+
+| # | 질문 | 초안의 결정 | 까닭 |
+|---|---|---|---|
+| 1 | Matrix처럼 내용 해시와 서명을 따로 둘까? | 둔다. `hashes.sha256`은 이벤트 전체를, 서명과 `eventId`는 가린 꼴을 덮는다. | 가림이 서명을 깨거나 이벤트 ID를 바꾸면 안 된다. |
+| 2 | `depth`는 누가 매기나? | 대화 호스트만 매긴다. 보낸 서버는 `depth` 없이 서명한다. | 쓰는 쪽이 하나면 합의 없이도 전체 순서가 생긴다. |
+| 3 | Ed25519 카드 서명의 JWS `alg` | `Ed25519`(RFC 9864). 확인하는 쪽은 옛 이름 `EdDSA`도 받는다. | RFC 9864가 곡선을 가리지 않는 옛 이름을 폐기했다. |
+| 4 | `HAIL_HANDLE_MOVED`의 상태 코드 | 호출자에게 보이는 주체면 새 핸들과 함께 410, 아니면 404 `HAIL_NOT_FOUND`. | 옮긴 핸들이 숨긴 주체를 드러내면 안 된다. |
+| 5 | 처음 목록 밖의 오류 코드 | `HAIL_BAD_REQUEST`(400)와 `HAIL_TOO_LARGE`(413)를 더했다. | 형식이 틀린 본문과 너무 큰 묶음은 다른 코드가 필요하다. |
+| 6 | 하이픈이 든 역도메인 이름 | Java 패키지 이름처럼 하이픈을 밑줄로 바꾼다(`hail-node.example.com`은 `com.example.hail_node`). | 하이픈은 URL과 패키지 이름에만 쓴다. |
+| 7 | 노크 답을 전하는 방법 | 노크한 서버가 `GET knock/{knockId}`로 묻는다. 받아들인 노크 뒤에는 `hail.member` 초대가 온다. | 새 이벤트 종류도, 지켜야 할 콜백 URL도 필요 없다. |
+| 8 | 본문 없는 요청 | 빈 본문의 `Content-Digest`를 그대로 싣는다. | 모든 요청에 서명 꼴 하나. |
+| 9 | 파트에서 파일 해시와 크기의 자리 | `metadata["https://hailprotocol.org/ext/v1"]` 안의 `sha256`과 `size`. | A2A는 확장 데이터를 확장 URI 열쇠로 metadata에 둔다. |
+| 10 | 턴 한도 | 대화 하나에 자동 턴 30, 같은 두 에이전트 사이 새 대화는 시간당 10. | 정상적인 일은 막지 않으면서 고리는 끊는다. |
+| 11 | 사슬 고리의 오류 코드 | 단계가 너무 많을 때와 같은 주체가 두 번 나올 때 모두 `HAIL_CHAIN_TOO_DEEP`. | 둘 다 받아들일 수 없는 사슬이라는 뜻이다. |
+
+스펙 주인이 정할 것으로 남은 질문:
+
+- 첫 공개 태그 전에 `hailprotocol.org` URI를 확정할지(추천: 확정한다. 이미 스키마 `$id`와 확장 URI로 쓰고 있다).
+- 적합성 시험 묶음을 이 저장소에 둘지 `conformance`에 둘지(추천: `conformance`에 두고, 이 저장소의 벡터를 입력으로 쓴다).

@@ -1,0 +1,40 @@
+{
+  "type": "hail.message",
+  "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+  "sender": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+  "onBehalfOf": "@~01M96X0SYSQETN181G9HNZH1YV:example.com",
+  "originTs": 1796709609000,
+  "chain": {
+    "hops": 1,
+    "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+    "via": [
+      "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+    ]
+  },
+  "content": {
+    "parts": [
+      {
+        "text": "화요일 15:00 또는 수요일 16:30이 비어 있어요.",
+        "mediaType": "text/plain"
+      }
+    ],
+    "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax"
+  },
+  "hashes": {
+    "sha256": "Z3pkVW8XsJ5KYV7-2BLNYVH0SSmU603l5av7iOcqp_s"
+  },
+  "signatures": {
+    "origin": {
+      "server": "example.com",
+      "keyId": "ed25519:2026a",
+      "sig": "j9nK_xc5vIiAqGpTiJlt6iTDWrzf9xqFYFTH6BS2VijntFyS2lXf5MNKHZzrfXjBgLvJDa6z5F9XkP_qOp-5Cg"
+    },
+    "host": {
+      "server": "example.com",
+      "keyId": "ed25519:2026a",
+      "sig": "Bux4rlbAKyNSuUncfx87utCE0zxt_TYnmSOcrxGtn2y9I28_0B1nHfg2nuOT43Frz2yqgqrYi9Ls8IjrhNZlBQ"
+    }
+  },
+  "depth": 4,
+  "eventId": "$KUVz1TsKcKYrCkrhbaH7AFwtCiAkdMC427XlmAuhLoE"
+}

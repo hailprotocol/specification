@@ -1,0 +1,10 @@
+{
+  "type": "hail.task.progress",
+  "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+  "sender": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+  "content": {
+    "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+    "text": "Checking calendars",
+    "percent": 40
+  }
+}

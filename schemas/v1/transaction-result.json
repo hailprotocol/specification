@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/transaction-result.json",
+  "title": "PUT /_hail/federation/v1/send/{txnId} response",
+  "description": "One result per event, in the order of the request.",
+  "type": "object",
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "eventId"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "eventId": {
+                "$ref": "common.json#/$defs/eventId"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "error"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "$ref": "common.json#/$defs/error"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

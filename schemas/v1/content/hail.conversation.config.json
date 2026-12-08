@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.conversation.config.json",
+  "title": "hail.conversation.config content",
+  "type": "object",
+  "minProperties": 1,
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "topic": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "joinRule": {
+      "enum": [
+        "invite",
+        "knock",
+        "open"
+      ]
+    },
+    "historyVisibility": {
+      "enum": [
+        "joined",
+        "shared"
+      ]
+    }
+  }
+}

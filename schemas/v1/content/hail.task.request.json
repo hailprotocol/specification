@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.task.request.json",
+  "title": "hail.task.request content",
+  "type": "object",
+  "required": [
+    "taskId",
+    "skill",
+    "input"
+  ],
+  "properties": {
+    "taskId": {
+      "$ref": "../common.json#/$defs/taskId"
+    },
+    "skill": {
+      "$ref": "../common.json#/$defs/skillId"
+    },
+    "input": {
+      "$ref": "../common.json#/$defs/parts"
+    },
+    "grantId": {
+      "$ref": "../common.json#/$defs/grantId"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxTurns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "maxCost": {
+          "$ref": "../common.json#/$defs/money"
+        },
+        "deadlineTs": {
+          "$ref": "../common.json#/$defs/ts"
+        }
+      }
+    }
+  }
+}

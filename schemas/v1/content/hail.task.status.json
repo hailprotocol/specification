@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.task.status.json",
+  "title": "hail.task.status content",
+  "type": "object",
+  "required": [
+    "taskId",
+    "state"
+  ],
+  "properties": {
+    "taskId": {
+      "$ref": "../common.json#/$defs/taskId"
+    },
+    "state": {
+      "enum": [
+        "TASK_STATE_SUBMITTED",
+        "TASK_STATE_WORKING",
+        "TASK_STATE_COMPLETED",
+        "TASK_STATE_FAILED",
+        "TASK_STATE_CANCELED",
+        "TASK_STATE_INPUT_REQUIRED",
+        "TASK_STATE_REJECTED",
+        "TASK_STATE_AUTH_REQUIRED"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "ownerApproval",
+        "grantMissing",
+        "budget"
+      ]
+    },
+    "message": {
+      "$ref": "../common.json#/$defs/parts"
+    }
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "const": "TASK_STATE_AUTH_REQUIRED"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "reason"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    }
+  }
+}

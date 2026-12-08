@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/transaction.json",
+  "title": "PUT /_hail/federation/v1/send/{txnId} body",
+  "description": "At most 50 events and 50 ephemeral signals, and at most 1 MiB of body (spec/09).",
+  "type": "object",
+  "required": [
+    "origin",
+    "originTs"
+  ],
+  "properties": {
+    "origin": {
+      "$ref": "common.json#/$defs/serverName"
+    },
+    "originTs": {
+      "$ref": "common.json#/$defs/ts"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "event.json"
+          },
+          {
+            "$ref": "proposed-event.json"
+          }
+        ]
+      }
+    },
+    "ephemeral": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "ephemeral.json"
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "events"
+      ]
+    },
+    {
+      "required": [
+        "ephemeral"
+      ]
+    }
+  ]
+}

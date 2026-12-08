@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.conversation.create.json",
+  "title": "hail.conversation.create content",
+  "type": "object",
+  "required": [
+    "version",
+    "kind",
+    "creator"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "kind": {
+      "enum": [
+        "direct",
+        "group",
+        "task"
+      ]
+    },
+    "creator": {
+      "$ref": "../common.json#/$defs/principalId"
+    },
+    "predecessor": {
+      "type": "object",
+      "required": [
+        "conversation",
+        "eventId"
+      ],
+      "properties": {
+        "conversation": {
+          "$ref": "../common.json#/$defs/conversationId"
+        },
+        "eventId": {
+          "$ref": "../common.json#/$defs/eventId"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.message.json",
+  "title": "hail.message content",
+  "type": "object",
+  "required": [
+    "parts"
+  ],
+  "properties": {
+    "parts": {
+      "$ref": "../common.json#/$defs/parts"
+    },
+    "replyTo": {
+      "$ref": "../common.json#/$defs/eventId"
+    },
+    "taskId": {
+      "$ref": "../common.json#/$defs/taskId"
+    }
+  }
+}

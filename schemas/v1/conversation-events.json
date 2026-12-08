@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/conversation-events.json",
+  "title": "GET /_hail/federation/v1/conversations/{id}/events",
+  "type": "object",
+  "required": [
+    "conversation",
+    "events",
+    "next"
+  ],
+  "properties": {
+    "conversation": {
+      "$ref": "common.json#/$defs/conversationId"
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "event.json"
+      }
+    },
+    "next": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  }
+}

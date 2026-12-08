@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/grant.json",
+  "title": "Hail grant",
+  "description": "Kept only by the server of the issuer. Other servers see the grantId and the scopes it allows (spec/08).",
+  "type": "object",
+  "required": [
+    "grantId",
+    "issuer",
+    "grantee",
+    "agent",
+    "scopes",
+    "createdTs"
+  ],
+  "properties": {
+    "grantId": {
+      "$ref": "common.json#/$defs/grantId"
+    },
+    "issuer": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "grantee": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "agent": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scope",
+          "approval"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scope": {
+            "$ref": "common.json#/$defs/scope"
+          },
+          "approval": {
+            "enum": [
+              "auto",
+              "ask",
+              "notify"
+            ]
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expiresTs": {
+          "$ref": "common.json#/$defs/ts"
+        },
+        "maxTasksPerDay": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxTurnsPerConversation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "maxCost": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency",
+            "per"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^[0-9]{1,15}(?:\\.[0-9]{1,6})?$"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "per": {
+              "enum": [
+                "task",
+                "day",
+                "month"
+              ]
+            }
+          }
+        },
+        "activeHours": {
+          "type": "object",
+          "required": [
+            "tz",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tz": {
+              "type": "string",
+              "pattern": "^[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)*$"
+            },
+            "from": {
+              "type": "string",
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          }
+        }
+      }
+    },
+    "createdTs": {
+      "$ref": "common.json#/$defs/ts"
+    },
+    "revokedTs": {
+      "$ref": "common.json#/$defs/ts"
+    }
+  }
+}

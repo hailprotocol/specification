@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/ephemeral.json",
+  "title": "Hail ephemeral signal",
+  "description": "Ephemeral signals are not stored, not sequenced and not signed one by one; the signed transaction carries them (spec/06).",
+  "type": "object",
+  "required": [
+    "type",
+    "conversation",
+    "sender",
+    "content"
+  ],
+  "properties": {
+    "type": {
+      "$ref": "common.json#/$defs/eventType"
+    },
+    "conversation": {
+      "$ref": "common.json#/$defs/conversationId"
+    },
+    "sender": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "content": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "hail.receipt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "required": [
+              "eventId",
+              "ts"
+            ],
+            "properties": {
+              "eventId": {
+                "$ref": "common.json#/$defs/eventId"
+              },
+              "ts": {
+                "$ref": "common.json#/$defs/ts"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "hail.typing"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "required": [
+              "typing"
+            ],
+            "properties": {
+              "typing": {
+                "type": "boolean"
+              },
+              "timeoutMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 30000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "const": "hail.task.progress"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "required": [
+              "taskId"
+            ],
+            "properties": {
+              "taskId": {
+                "$ref": "common.json#/$defs/taskId"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

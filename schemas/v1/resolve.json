@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/resolve.json",
+  "title": "GET /_hail/federation/v1/resolve/{handle}",
+  "type": "object",
+  "required": [
+    "handle",
+    "principalId",
+    "kind",
+    "cardUrl"
+  ],
+  "properties": {
+    "handle": {
+      "$ref": "common.json#/$defs/handle"
+    },
+    "principalId": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "kind": {
+      "$ref": "common.json#/$defs/principalKind"
+    },
+    "cardUrl": {
+      "type": "string",
+      "pattern": "^https://"
+    }
+  }
+}

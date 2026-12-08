@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/conversation-state.json",
+  "title": "GET /_hail/federation/v1/conversations/{id}/state",
+  "type": "object",
+  "required": [
+    "conversation",
+    "depth",
+    "state"
+  ],
+  "properties": {
+    "conversation": {
+      "$ref": "common.json#/$defs/conversationId"
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state": {
+      "type": "array",
+      "items": {
+        "$ref": "event.json"
+      }
+    }
+  }
+}

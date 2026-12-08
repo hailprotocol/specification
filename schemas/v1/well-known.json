@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/well-known.json",
+  "title": "GET /.well-known/hail/server",
+  "description": "Delegates a server name to the host and port that serve the federation API (spec/04).",
+  "type": "object",
+  "required": [
+    "hail.server"
+  ],
+  "properties": {
+    "hail.server": {
+      "$ref": "common.json#/$defs/serverName"
+    }
+  }
+}

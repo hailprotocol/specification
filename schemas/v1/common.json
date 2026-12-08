@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/common.json",
+  "title": "Hail common definitions",
+  "$defs": {
+    "serverName": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$",
+      "description": "DNS name in lower case A-labels with an optional port (spec/02). IP literals are not allowed."
+    },
+    "localpart": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]{1,64}$"
+    },
+    "opaque": {
+      "type": "string",
+      "pattern": "^~[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "description": "'~' followed by a ULID in Crockford base32, upper case."
+    },
+    "handle": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^@[a-z0-9._-]{1,64}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "principalId": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^@~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "address": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/handle"
+        },
+        {
+          "$ref": "#/$defs/principalId"
+        }
+      ]
+    },
+    "conversationId": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^!~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "conversationAlias": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^#[a-z0-9._-]{1,64}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^\\$[A-Za-z0-9_-]{43}$"
+    },
+    "taskId": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^\\^~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "grantId": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^%~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?$"
+    },
+    "hailUri": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^hail:(?:@[a-z0-9._-]{1,64}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?|@~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?|!~[0-7][0-9A-HJKMNP-TV-Z]{25}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?|#[a-z0-9._-]{1,64}:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?|//(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?/media/~[0-7][0-9A-HJKMNP-TV-Z]{25})$"
+    },
+    "mediaUri": {
+      "type": "string",
+      "pattern": "^hail://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::[0-9]{1,5})?/media/~[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Milliseconds since the Unix epoch, UTC."
+    },
+    "keyId": {
+      "type": "string",
+      "pattern": "^ed25519:[A-Za-z0-9_]{1,32}$"
+    },
+    "b64urlKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "Raw 32 byte Ed25519 public key, base64url without padding."
+    },
+    "b64urlSig": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "64 byte Ed25519 signature, base64url without padding."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "SHA-256 digest, base64url without padding."
+    },
+    "skillId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,128}$"
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^(?:skill:[A-Za-z0-9._-]{1,128}|[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+:(?:read|propose|write|delete|send))$",
+      "description": "skill:<A2A skill id>, or a reverse domain resource name and an action (spec/08)."
+    },
+    "principalKind": {
+      "enum": [
+        "person",
+        "agent",
+        "service"
+      ]
+    },
+    "contactPolicy": {
+      "enum": [
+        "owner",
+        "organization",
+        "contacts",
+        "knock",
+        "open"
+      ]
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]{1,15}(?:\\.[0-9]{1,6})?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "extensionUri": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "chain": {
+      "type": "object",
+      "required": [
+        "hops",
+        "root",
+        "via"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hops": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "root": {
+          "$ref": "#/$defs/principalId"
+        },
+        "via": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/principalId"
+          }
+        }
+      },
+      "description": "Delegation chain (spec/08). hops equals the length of via; a principal never appears twice."
+    },
+    "part": {
+      "type": "object",
+      "description": "A2A v1.0 Part. Exactly one of text, raw, url, data. A hail:// url needs sha256 and size in metadata under the Hail extension URI.",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+        },
+        "url": {
+          "type": "string"
+        },
+        "data": {},
+        "metadata": {
+          "type": "object"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "raw"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "data"
+          ]
+        }
+      ],
+      "if": {
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "pattern": "^hail://"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "metadata"
+        ],
+        "properties": {
+          "url": {
+            "$ref": "#/$defs/mediaUri"
+          },
+          "metadata": {
+            "required": [
+              "https://hailprotocol.org/ext/v1"
+            ],
+            "properties": {
+              "https://hailprotocol.org/ext/v1": {
+                "$ref": "#/$defs/mediaRef"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "mediaRef": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "HAIL_UNAUTHORIZED",
+                "HAIL_FORBIDDEN",
+                "HAIL_NOT_FOUND",
+                "HAIL_HANDLE_MOVED",
+                "HAIL_KNOCK_REQUIRED",
+                "HAIL_GRANT_REQUIRED",
+                "HAIL_BUDGET_EXCEEDED",
+                "HAIL_RATE_LIMITED",
+                "HAIL_CHAIN_TOO_DEEP",
+                "HAIL_UNKNOWN_VERSION",
+                "HAIL_BAD_EVENT",
+                "HAIL_BAD_REQUEST",
+                "HAIL_TOO_LARGE"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^HAIL_HIP[0-9]+_[A-Z0-9_]+$"
+            },
+            {
+              "type": "string",
+              "pattern": "^(?!HAIL_)[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$"
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "retryAfterMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "eventType": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+$",
+      "anyOf": [
+        {
+          "enum": [
+            "hail.conversation.create",
+            "hail.conversation.config",
+            "hail.conversation.tombstone",
+            "hail.member",
+            "hail.message",
+            "hail.task.request",
+            "hail.task.status",
+            "hail.task.artifact",
+            "hail.task.cancel",
+            "hail.redaction",
+            "hail.receipt",
+            "hail.typing",
+            "hail.task.progress"
+          ]
+        },
+        {
+          "pattern": "^hail\\.hip[0-9]+\\."
+        },
+        {
+          "not": {
+            "pattern": "^hail\\."
+          }
+        }
+      ],
+      "description": "Core types are listed in spec/06. Others are hail.hip<N>.* proposals or reverse domain extensions."
+    }
+  }
+}

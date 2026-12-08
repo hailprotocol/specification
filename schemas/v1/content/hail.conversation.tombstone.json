@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.conversation.tombstone.json",
+  "title": "hail.conversation.tombstone content",
+  "type": "object",
+  "required": [
+    "successor"
+  ],
+  "properties": {
+    "successor": {
+      "$ref": "../common.json#/$defs/conversationId"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}

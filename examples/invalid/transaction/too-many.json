@@ -1,0 +1,2301 @@
+{
+  "origin": "ara.ax",
+  "originTs": 1796709600000,
+  "events": [
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    },
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        }
+      }
+    }
+  ]
+}

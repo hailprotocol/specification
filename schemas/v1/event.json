@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/event.json",
+  "title": "Hail event (sequenced by the conversation host)",
+  "description": "An event as stored and served by the conversation host: depth, eventId and both signatures are present (spec/06).",
+  "$defs": {
+    "signature": {
+      "type": "object",
+      "required": [
+        "server",
+        "keyId",
+        "sig"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "server": {
+          "$ref": "common.json#/$defs/serverName"
+        },
+        "keyId": {
+          "$ref": "common.json#/$defs/keyId"
+        },
+        "sig": {
+          "$ref": "common.json#/$defs/b64urlSig"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "type",
+        "conversation",
+        "sender",
+        "originTs",
+        "content",
+        "hashes",
+        "signatures"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "common.json#/$defs/eventType"
+        },
+        "conversation": {
+          "$ref": "common.json#/$defs/conversationId"
+        },
+        "sender": {
+          "$ref": "common.json#/$defs/principalId"
+        },
+        "onBehalfOf": {
+          "$ref": "common.json#/$defs/principalId"
+        },
+        "originTs": {
+          "$ref": "common.json#/$defs/ts"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content": {
+          "type": "object"
+        },
+        "chain": {
+          "$ref": "common.json#/$defs/chain"
+        },
+        "hashes": {
+          "type": "object",
+          "required": [
+            "sha256"
+          ],
+          "properties": {
+            "sha256": {
+              "$ref": "common.json#/$defs/sha256"
+            }
+          }
+        },
+        "eventId": {
+          "$ref": "common.json#/$defs/eventId"
+        },
+        "signatures": {
+          "type": "object",
+          "required": [
+            "origin"
+          ],
+          "properties": {
+            "origin": {
+              "$ref": "#/$defs/signature"
+            },
+            "host": {
+              "$ref": "#/$defs/signature"
+            }
+          }
+        },
+        "unsigned": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.conversation.create"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.conversation.create.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.conversation.config"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.conversation.config.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.conversation.tombstone"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.conversation.tombstone.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.member"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.member.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.message"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.message.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.task.request"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.task.request.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.task.status"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.task.status.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.task.artifact"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.task.artifact.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.task.cancel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.task.cancel.json"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hail.redaction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "content/hail.redaction.json"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/envelope"
+    },
+    {
+      "required": [
+        "depth",
+        "eventId"
+      ],
+      "properties": {
+        "signatures": {
+          "required": [
+            "origin",
+            "host"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "hail.typing",
+  "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+  "sender": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+  "content": {
+    "typing": true,
+    "timeoutMs": 600000
+  }
+}

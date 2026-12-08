@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/proposed-event.json",
+  "title": "Hail proposed event (before sequencing)",
+  "description": "An event a participant server sends to the conversation host. It has no depth, no eventId and only the origin signature (spec/06).",
+  "allOf": [
+    {
+      "$ref": "event.json#/$defs/envelope"
+    },
+    {
+      "properties": {
+        "depth": false,
+        "eventId": false,
+        "signatures": {
+          "properties": {
+            "host": false
+          }
+        }
+      }
+    }
+  ]
+}

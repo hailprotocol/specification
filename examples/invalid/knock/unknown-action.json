@@ -1,0 +1,10 @@
+{
+  "from": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+  "to": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+  "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+  "reason": "krisamin would like to find a 30 minute slot with jeamxn next week.",
+  "requestedScopes": [
+    "com.example.calendar:admin"
+  ],
+  "expiresTs": 1796968800000
+}

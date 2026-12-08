@@ -1,0 +1,18 @@
+{
+  "serverName": "ara.ax",
+  "verifyKeys": {
+    "ed25519:2026a": {
+      "key": "trxBGOXoi5Wt7tlTpT9Um27t1BnqvbxLFxKBHfxOwVo"
+    }
+  },
+  "oldVerifyKeys": {
+    "ed25519:2025a": {
+      "key": "YJDeqjVkpkg0T8_8xDOpxJhbYuZ7e2LWV_SiqWw0mV4",
+      "expiredTs": 1796450400000
+    }
+  },
+  "validUntilTs": 1797314400000,
+  "signatures": {
+    "ed25519:2026a": "BmDfr9YnKpJCo9Z5_aIuDEYTy-CYsparmW3nKAuUU_pLmrDSEP6WOftbMiQ8GlNiVYjAVDBlh-69HpulHB3oAg"
+  }
+}

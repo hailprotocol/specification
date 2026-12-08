@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.redaction.json",
+  "title": "hail.redaction content",
+  "type": "object",
+  "required": [
+    "redacts"
+  ],
+  "properties": {
+    "redacts": {
+      "$ref": "../common.json#/$defs/eventId"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}

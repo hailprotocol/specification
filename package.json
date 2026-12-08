@@ -1,0 +1,15 @@
+{
+  "name": "@hailprotocol/specification-tools",
+  "private": true,
+  "description": "Checks for the Hail specification: schemas, examples and test vectors.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "vectors": "node scripts/gen-vectors.mjs",
+    "check": "sh scripts/check.sh"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

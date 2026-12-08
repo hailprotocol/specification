@@ -1,0 +1,32 @@
+{
+  "grantId": "%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com",
+  "issuer": "@~01M96X0SYSQETN181G9HNZH1YV:example.com",
+  "grantee": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+  "agent": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+  "scopes": [
+    {
+      "scope": "skill:schedule.find-time",
+      "approval": "auto"
+    },
+    {
+      "scope": "com.example.calendar.event:propose",
+      "approval": "ask"
+    }
+  ],
+  "constraints": {
+    "expiresTs": 1799301600000,
+    "maxTasksPerDay": 5,
+    "maxTurnsPerConversation": 10,
+    "maxCost": {
+      "amount": "1.00",
+      "currency": "USD",
+      "per": "day"
+    },
+    "activeHours": {
+      "tz": "Asia/Seoul",
+      "from": "9:00",
+      "to": "19:00"
+    }
+  },
+  "createdTs": 1796709607000
+}

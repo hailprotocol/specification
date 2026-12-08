@@ -1,0 +1,16 @@
+{
+  "serverName": "ara.ax",
+  "software": {
+    "name": "ara",
+    "version": "1.0.7"
+  },
+  "specVersions": [
+    "1.0"
+  ],
+  "conversationVersions": [
+    "1"
+  ],
+  "extensions": [
+    "https://hailprotocol.org/ext/v1"
+  ]
+}

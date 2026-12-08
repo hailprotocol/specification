@@ -1,0 +1,98 @@
+{
+  "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+  "events": [
+    {
+      "type": "hail.task.request",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+      "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+      "originTs": 1796709605000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
+        "skill": "schedule.find-time",
+        "input": [
+          {
+            "text": "다음 주에 30분 회의를 잡고 싶어요. 화요일이나 수요일 오후가 좋아요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "budget": {
+          "maxTurns": 10,
+          "maxCost": {
+            "amount": "0.50",
+            "currency": "USD"
+          },
+          "deadlineTs": 1796796000000
+        }
+      },
+      "unsigned": {
+        "ageMs": 120
+      },
+      "hashes": {
+        "sha256": "OiRjfKF0DCFyEStB2q_sN7YuR1qje1Rn66CwkDFhY2I"
+      },
+      "signatures": {
+        "origin": {
+          "server": "ara.ax",
+          "keyId": "ed25519:2026a",
+          "sig": "Z2rNc40n6r-dDRkPShJb4YKXOK_5sayhhUgPFCSSmuQGR9vFe0127QvqqB9q34lGhv8RVtIARdRpTjgs8XULCQ"
+        },
+        "host": {
+          "server": "example.com",
+          "keyId": "ed25519:2026a",
+          "sig": "vn0GnTUjpMRdDK3h3IjTUaZgf7CTnBQizRsbFfJ7iDsRY_JWNLKrPfmg4lKeavo1m4c_v8Lf2Bv--aw6LWe8BQ"
+        }
+      },
+      "depth": 3,
+      "eventId": "$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs"
+    },
+    {
+      "type": "hail.message",
+      "conversation": "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
+      "sender": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+      "onBehalfOf": "@~01M96X0SYSQETN181G9HNZH1YV:example.com",
+      "originTs": 1796709609000,
+      "chain": {
+        "hops": 1,
+        "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "via": [
+          "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+        ]
+      },
+      "content": {
+        "parts": [
+          {
+            "text": "화요일 15:00 또는 수요일 16:30이 비어 있어요.",
+            "mediaType": "text/plain"
+          }
+        ],
+        "taskId": "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax"
+      },
+      "hashes": {
+        "sha256": "Z3pkVW8XsJ5KYV7-2BLNYVH0SSmU603l5av7iOcqp_s"
+      },
+      "signatures": {
+        "origin": {
+          "server": "example.com",
+          "keyId": "ed25519:2026a",
+          "sig": "j9nK_xc5vIiAqGpTiJlt6iTDWrzf9xqFYFTH6BS2VijntFyS2lXf5MNKHZzrfXjBgLvJDa6z5F9XkP_qOp-5Cg"
+        },
+        "host": {
+          "server": "example.com",
+          "keyId": "ed25519:2026a",
+          "sig": "Bux4rlbAKyNSuUncfx87utCE0zxt_TYnmSOcrxGtn2y9I28_0B1nHfg2nuOT43Frz2yqgqrYi9Ls8IjrhNZlBQ"
+        }
+      },
+      "depth": 4,
+      "eventId": "$KUVz1TsKcKYrCkrhbaH7AFwtCiAkdMC427XlmAuhLoE"
+    }
+  ],
+  "next": null
+}

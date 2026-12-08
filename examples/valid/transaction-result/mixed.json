@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "eventId": "$qaWQsZO5cFR_t1SmYjhH7u4EnqlpfwB5aoHI3OY-JSs"
+    },
+    {
+      "error": {
+        "code": "HAIL_GRANT_REQUIRED",
+        "message": "No grant covers skill:schedule.book"
+      }
+    }
+  ]
+}

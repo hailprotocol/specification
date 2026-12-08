@@ -1,0 +1,5 @@
+{
+  "code": "HAIL_RATE_LIMITED",
+  "message": "Too many knocks from ara.ax today",
+  "retryAfterMs": 3600000
+}

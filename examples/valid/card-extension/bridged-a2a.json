@@ -1,0 +1,11 @@
+{
+  "uri": "https://hailprotocol.org/ext/v1",
+  "params": {
+    "principalId": "@~01M966GTNQ8N8E9G3J8KHAGNG3:ara.ax",
+    "handle": "@_:weather.example.net",
+    "kind": "agent",
+    "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+    "contactPolicy": "owner",
+    "badge": "card-only"
+  }
+}

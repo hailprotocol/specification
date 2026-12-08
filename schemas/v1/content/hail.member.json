@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/content/hail.member.json",
+  "title": "hail.member content",
+  "type": "object",
+  "required": [
+    "membership",
+    "principal"
+  ],
+  "properties": {
+    "membership": {
+      "enum": [
+        "invite",
+        "join",
+        "leave",
+        "remove"
+      ]
+    },
+    "principal": {
+      "$ref": "../common.json#/$defs/principalId"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1024
+    }
+  }
+}

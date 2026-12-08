@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/knock.json",
+  "title": "POST /_hail/federation/v1/knock body",
+  "description": "A request to start contact (spec/08). The receiving server answers 202 with a knock status.",
+  "type": "object",
+  "required": [
+    "from",
+    "to",
+    "reason",
+    "requestedScopes",
+    "expiresTs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "to": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "onBehalfOf": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "requestedScopes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.json#/$defs/scope"
+      }
+    },
+    "expiresTs": {
+      "$ref": "common.json#/$defs/ts"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/keys.json",
+  "title": "GET /_hail/federation/v1/keys",
+  "description": "Self signed with every key in verifyKeys (spec/05).",
+  "type": "object",
+  "required": [
+    "serverName",
+    "verifyKeys",
+    "validUntilTs",
+    "signatures"
+  ],
+  "properties": {
+    "serverName": {
+      "$ref": "common.json#/$defs/serverName"
+    },
+    "verifyKeys": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.json#/$defs/keyId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "common.json#/$defs/b64urlKey"
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "oldVerifyKeys": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.json#/$defs/keyId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "common.json#/$defs/b64urlKey"
+          },
+          "expiredTs": {
+            "$ref": "common.json#/$defs/ts"
+          },
+          "revokedTs": {
+            "$ref": "common.json#/$defs/ts"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "expiredTs"
+            ]
+          },
+          {
+            "required": [
+              "revokedTs"
+            ]
+          }
+        ]
+      }
+    },
+    "validUntilTs": {
+      "$ref": "common.json#/$defs/ts"
+    },
+    "signatures": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.json#/$defs/keyId"
+      },
+      "additionalProperties": {
+        "$ref": "common.json#/$defs/b64urlSig"
+      },
+      "minProperties": 1
+    }
+  }
+}
