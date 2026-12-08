@@ -1,6 +1,6 @@
 # 00. Overview
 
-Status: Draft 2. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in [CHANGELOG.md](../CHANGELOG.md). This draft has no stability guarantee until it is tagged `v1.0.0`.
+Status: Draft 3. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in [CHANGELOG.md](../CHANGELOG.md). This draft has no stability guarantee until it is tagged `v1.0.0`.
 
 > A2A is how two agents talk. Hail is how they find, trust and govern each other.
 >
@@ -139,3 +139,13 @@ These were decided for the draft so that work could continue. Each can be reopen
 | 19 | Proposed or sequenced events in a transaction | Proposed when the receiver hosts the conversation, sequenced otherwise ([09](09-federation-api.md#2-send)). | The schema accepts both, so the rule has to be in the text. |
 | 20 | `hailprotocol.org` URIs | Fixed. The extension and schema URIs under `https://hailprotocol.org/` change only with a major version. | They are already the schema `$id` values and the extension URI. |
 | 21 | Where the conformance suite lives | `github.com/hailprotocol/conformance`, with the vectors in this repository as its input ([15](15-conformance.md#2-test-vectors)). | A suite tests servers and changes faster than the text. |
+| 22 | Is `<owner>.<agent>` a rule for agent handles? | A convention (SHOULD). Persons and agents share one namespace; a server that allows dots in person handles checks both kinds against one set, and nobody reads the owner from a handle ([02](02-identifiers.md#3-handles)). | The owner link is the principal ID in the card; a handle is only a name. |
+| 23 | Old agent handles when the owner is renamed | Each changed agent handle is a rename of its own: reserved for 90 days, `HAIL_HANDLE_MOVED` with the agent's new handle ([02](02-identifiers.md#3-handles)). | A caller only sees one handle at a time and cannot know that the owner moved. |
+| 24 | Default contact policy of a person | `knock` is RECOMMENDED; a stricter policy is allowed, `open` is not ([08](08-access-control.md#2-contact-policy)). | A person needs a way to be reached, and a knock gives nothing until the person answers. |
+| 25 | How long a task waits for owner approval | Until the request's `deadlineTs`, or 7 days without one, then `TASK_STATE_FAILED`. An owner who declines ends it with `TASK_STATE_REJECTED` ([07](07-tasks.md#4-rules)). | A requester must not wait forever; 7 days matches the longest knock. |
+| 26 | Default rate limits | A table of RECOMMENDED limits per request; the knock limits stay fixed ([09](09-federation-api.md#4-rate-limits-and-retries)). | Senders can plan their rate, and servers stay free to choose. |
+| 27 | Bare A2A callers and the order of checks | Steps 1 to 8 for a request without a Hail signature are spelled out. A bare caller is never a grantee and reaches only `publicSkills` of `open` agents ([10](10-a2a-binding.md#31-callers-without-a-hail-signature)). | Without a sending server, steps 2, 3 and 6 need their own reading. |
+| 28 | What a proposed event looks like before the host sequences it | Pending, known by its content hash, until the transaction result settles it; an error result is final for that event ([06](06-conversations.md#4-sending-and-ordering)). | The 24 hour retry window needs a state a person can see, and no new message type is needed for it. |
+| 29 | Nonces when one server runs several processes | Every process of one server name MUST share the nonce record and the stored transaction results ([05](05-identity-keys.md#31-verification-order)). | Otherwise a replay sent to a second process passes step 5. |
+| 30 | Files after a member leaves | A file follows the event that shared it: a server that may read that event may fetch the file, and redaction ends access ([06](06-conversations.md#8-files)). | One rule for history and files; leaving does not take back what a server already saw. |
+| 31 | How other servers see an organization | An optional `organization` list in `GET server`, the same list the server applies, and not mutual ([04](04-discovery.md#4-server-information)). | Peers can tell why a principal is hidden, and each server stays in charge of its own principals. |

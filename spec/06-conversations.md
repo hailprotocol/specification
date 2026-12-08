@@ -131,6 +131,8 @@ Delivery is at least once:
 - Receivers MUST drop events whose `eventId` they already have.
 - A sender retries failed transactions with exponential backoff (for example 1, 2, 4, 8 seconds and so on, with jitter) for at most 24 hours. After that the events are marked failed and the owner is told.
 
+Until the host answers, the origin shows a proposed event as pending and knows it by its `hashes.sha256`, which sequencing does not change. The transaction result settles each event. An `eventId` means the host sequenced it, and the sequenced copy will arrive under that ID. An `error` means the host refused it: the origin shows the event as failed with that error code and MUST NOT send it again unchanged. While the transaction as a whole fails with transient errors, its events stay pending; when the 24 hours run out they are failed as well. The transaction result is the only report the host gives on a proposed event.
+
 If the host is unreachable, the conversation is read only for everyone else. Participants keep their copy. To move on, a member creates a new conversation whose `hail.conversation.create` names the old one as `predecessor`, and when the old host returns, the creator of the old conversation SHOULD post `hail.conversation.tombstone` with the `successor`. Clients follow tombstones to the successor.
 
 ## 5. Hashes, signatures and the event ID
@@ -186,4 +188,4 @@ Files are not sent inside events. The origin stores the file, and a Part points 
 }
 ```
 
-`sha256` (base64url) and `size` (bytes) are REQUIRED. A receiver fetches the file with `GET media/{server}/{mediaId}` using a signed request, and MUST discard it if the hash or size differ. The media server MUST only serve a file to servers that have a member in a conversation where the file was shared.
+`sha256` (base64url) and `size` (bytes) are REQUIRED. A receiver fetches the file with `GET media/{server}/{mediaId}` using a signed request, and MUST discard it if the hash or size differ. The media server MUST only serve a file to a server that may read the event that shared it, by the rule of `GET conversations/{id}/events` ([09](09-federation-api.md#3-events-and-state)): the server has, or had, a member in that conversation, and `historyVisibility` lets it see that event. A server whose members have all left keeps access to the files it could see before, just as it keeps its copy of the events. Once the sharing event is redacted, the media server MUST stop serving the file to other servers.

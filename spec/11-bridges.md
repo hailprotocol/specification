@@ -22,7 +22,7 @@ A bare A2A agent at `https://weather.example.com/.well-known/agent-card.json` ha
 2. Registers a local principal ID for it on its own server, for example `@~01M966GTNQ8N8E9G3J8KHAGNG3:ara.ax`, with the bridging owner as `owner` and badge `card-only`.
 3. Records the exchange as events in a conversation hosted by itself. The bare peer never sees these events; it sees normal A2A calls.
 
-Inbound calls from bare A2A clients to a Hail agent go through the A2A entry point ([10](10-a2a-binding.md)). They are treated as coming from a principal with no grants, so they only reach agents with contact policy `open` and only `publicSkills`.
+Inbound calls from bare A2A clients to a Hail agent go through the A2A entry point ([10](10-a2a-binding.md)). They are treated as coming from a principal with no grants, so they only reach agents with contact policy `open` and only `publicSkills`. The checks step by step are in [10](10-a2a-binding.md#31-callers-without-a-hail-signature).
 
 ## 3. Local agents (ACP)
 

@@ -100,6 +100,21 @@
 
 Hail 서버끼리 A2A 요청을 주고받을 때는 A2A 14절대로 `A2A-Extensions: https://hailprotocol.org/ext/v1` 헤더를 보내 양쪽이 Hail을 말한다는 것을 알리는 것이 좋다(SHOULD).
 
+### 3.1 Hail 서명이 없는 호출자
+
+입구로 온 요청에 `Hail-Origin` 헤더나 `hail` 서명이 있으면 Hail 요청이다. 이 요청은 [05](05-identity-keys.md#31-확인-순서)의 확인 순서를 모두 통과해야 하고(MUST), 실패하면 401 `HAIL_UNAUTHORIZED`다. 맨 호출자로 물러나 다뤄지는 일은 없다. 그 밖의 요청은 맨 A2A 호출자가 보낸 것이고, 접근 제어 순서([08](08-access-control.md#1-확인-순서))는 다음과 같이 적용된다.
+
+| 단계 | 맨 호출자에게 |
+|---|---|
+| 1 | 운영자는 맨 호출자를 통째로, 또는 클라이언트 주소별로 403 `HAIL_FORBIDDEN`으로 막아도 된다(MAY). |
+| 2 | 서버 서명이 없다. 카드가 A2A `securitySchemes`를 밝혔으면 호출자는 그 가운데 하나로 인증하고, 못 하면 401 `HAIL_UNAUTHORIZED`다. |
+| 3 | 차단은 주체, 주인, 서버를 가리킨다. 맨 호출자에게는 그 어느 것도 없으니 차단은 적용되지 않는다. 막으려면 1단계를 쓴다. |
+| 4 | `owner`와 `organization`: 404 `HAIL_NOT_FOUND`. `contacts`와 `knock`: 맨 호출자는 노크할 수 없으므로 403 `HAIL_GRANT_REQUIRED`. `open`: 다음 단계로. |
+| 5 | 확인할 멤버십이 없다. 홈서버는 주고받은 내용을 자기가 호스트인 대화에 남기고, 호출자는 다리로 이은 주체로 나타낸다([11](11-bridges.md#2-맨-a2a-상대)). |
+| 6 | 맨 호출자는 어떤 허가의 grantee도 될 수 없으므로 `publicSkills`에 있는 스킬만 통과한다. 그 밖은 403 `HAIL_GRANT_REQUIRED`다. |
+| 7 | 속도 제한은 클라이언트 주소마다 센다([09](09-federation-api.md#4-속도-제한과-재시도)). 맨 요청에는 `chain`이 없다. |
+| 8 | 다른 바깥 요청과 같다([08](08-access-control.md#8-바깥-글은-데이터다)). |
+
 ## 4. 대응
 
 | A2A | Hail 이벤트 |

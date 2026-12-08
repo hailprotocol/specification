@@ -42,7 +42,7 @@ When the state is `TASK_STATE_AUTH_REQUIRED`, `reason` is REQUIRED and is one of
 
 | `reason` | Meaning | What unblocks it |
 |---|---|---|
-| `ownerApproval` | The grant scope has `approval: ask`, and the owner has not answered yet | The owner approves in the inbox; the performer then sends `TASK_STATE_WORKING` |
+| `ownerApproval` | The grant scope has `approval: ask`, and the owner has not answered yet | The owner approves in the inbox; the performer then sends `TASK_STATE_WORKING`. The wait is bounded (Section 4, rule 6) |
 | `grantMissing` | No grant covers the skill or resource the task needs | A knock and a new grant |
 | `budget` | The task would go past its budget or the grant constraints | The requester raises the budget or the owner raises the limit |
 
@@ -79,6 +79,7 @@ The effective limit is the smaller of the requester's budget and the grant const
 3. After a terminal state, further status or artifact events for the same task MUST be rejected with `HAIL_BAD_EVENT`.
 4. When a grant is revoked, the performer's server MUST cancel every running task that relied on it and send `TASK_STATE_CANCELED`.
 5. Large results SHOULD be files ([06](06-conversations.md#8-files)), not inline Parts.
+6. A task that waits in `TASK_STATE_AUTH_REQUIRED` with `reason: ownerApproval` ends when the owner answers or when the wait runs out. If the owner declines, the performer sends `TASK_STATE_REJECTED`. If the owner has not answered by the request's `budget.deadlineTs`, or 7 days after the task started waiting when the request sets no deadline, the performer's server MUST end the task with `TASK_STATE_FAILED`. The requester MAY cancel earlier with `hail.task.cancel`.
 
 ## 5. Performer
 

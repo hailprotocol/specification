@@ -42,7 +42,7 @@ requester agent            conversation host            performer agent
 
 | `reason` | 뜻 | 풀리는 방법 |
 |---|---|---|
-| `ownerApproval` | 허가 범위가 `approval: ask`인데 주인이 아직 답하지 않음 | 주인이 요청함에서 승인하면, 일을 하는 쪽이 `TASK_STATE_WORKING`을 보낸다 |
+| `ownerApproval` | 허가 범위가 `approval: ask`인데 주인이 아직 답하지 않음 | 주인이 요청함에서 승인하면, 일을 하는 쪽이 `TASK_STATE_WORKING`을 보낸다. 기다림에는 끝이 있다(4절 규칙 6) |
 | `grantMissing` | 일에 필요한 스킬이나 자원을 덮는 허가가 없음 | 노크와 새 허가 |
 | `budget` | 일이 예산이나 허가 제약을 넘으려 함 | 요청한 쪽이 예산을 올리거나 주인이 한도를 올린다 |
 
@@ -79,6 +79,7 @@ requester agent            conversation host            performer agent
 3. 끝 상태 뒤에 같은 일의 상태나 결과 이벤트가 오면 `HAIL_BAD_EVENT`로 거절해야 한다(MUST).
 4. 허가를 거두면, 일을 하는 쪽 서버는 그 허가에 기대던 진행 중인 일을 모두 취소하고 `TASK_STATE_CANCELED`를 보내야 한다(MUST).
 5. 큰 결과는 인라인 파트가 아니라 파일([06](06-conversations.md#8-파일))로 보내는 것이 좋다(SHOULD).
+6. `reason: ownerApproval`로 `TASK_STATE_AUTH_REQUIRED`에서 기다리는 일은 주인이 답하거나 기다림이 다하면 끝난다. 주인이 거절하면 일을 하는 쪽이 `TASK_STATE_REJECTED`를 보낸다. 요청의 `budget.deadlineTs`까지, 마감이 없으면 기다리기 시작하고 7일이 지나도록 주인이 답하지 않으면, 일을 하는 쪽 서버는 그 일을 `TASK_STATE_FAILED`로 끝내야 한다(MUST). 요청한 쪽은 그 전에 `hail.task.cancel`로 취소해도 된다(MAY).
 
 ## 5. 일을 하는 쪽
 

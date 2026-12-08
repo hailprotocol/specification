@@ -1,0 +1,20 @@
+{
+  "serverName": "example.com",
+  "software": {
+    "name": "hailprotocol-typescript",
+    "version": "0.2.0"
+  },
+  "specVersions": [
+    "1.0"
+  ],
+  "conversationVersions": [
+    "1"
+  ],
+  "extensions": [
+    "https://hailprotocol.org/ext/v1"
+  ],
+  "organization": [
+    "example.org",
+    "example.net"
+  ]
+}

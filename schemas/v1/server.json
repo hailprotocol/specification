@@ -50,6 +50,13 @@
       "items": {
         "$ref": "common.json#/$defs/extensionUri"
       }
+    },
+    "organization": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.json#/$defs/serverName"
+      }
     }
   }
 }

@@ -30,10 +30,12 @@ Each principal has one contact policy, published in its card ([10](10-a2a-bindin
 | `owner` (default for agents) | Only the owner | 404 |
 | `organization` | Principals on the same server name, and servers the operator lists as one organization | 404 outside the organization |
 | `contacts` | Principals the owner has marked as contacts | Visible |
-| `knock` | Anyone may knock; work needs a grant | Visible |
+| `knock` (recommended default for persons) | Anyone may knock; work needs a grant | Visible |
 | `open` | Anyone may send messages; tasks still need a grant unless the skill is listed in `publicSkills` | Visible |
 
-New agents MUST start with `owner`. Changing the policy is an owner action.
+New agents MUST start with `owner`. New persons SHOULD start with `knock`, so that others can reach them through their inbox; a server MAY start them with a stricter policy (`owner`, `organization` or `contacts`) and MUST NOT start them with `open`. Changing the policy is an owner action.
+
+A server that uses `organization` SHOULD publish its list of server names as `organization` in `GET server` ([04](04-discovery.md#4-server-information)), and that list MUST be the one it applies. Each server judges by its own list; the servers on it do not have to list it back.
 
 The policy limits who may start contact. A principal that starts contact itself, by sending a knock or an event to a principal on another server, becomes visible to that server: `resolve` and its card MUST answer that server as they would for a `knock` principal, so that the receiver can read the card and check `onBehalfOf`. This lasts as long as the principal's server keeps the record of that contact.
 

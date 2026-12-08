@@ -73,8 +73,11 @@ Signature: hail=:<base64 signature>:
   "software": { "name": "ara", "version": "1.0.7" },
   "specVersions": ["1.0"],
   "conversationVersions": ["1"],
-  "extensions": ["https://hailprotocol.org/ext/v1"]
+  "extensions": ["https://hailprotocol.org/ext/v1"],
+  "organization": ["example.org"]
 }
 ```
+
+`organization`은 선택이다. 운영자가 연락 정책 `organization`을 위해 이 서버와 한 조직으로 묶은 서버 이름들을 적는다([08](08-access-control.md#2-연락-정책)).
 
 `GET /_hail/federation/v1/keys`는 서버 키를 돌려준다([05](05-identity-keys.md)).

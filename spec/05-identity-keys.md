@@ -92,6 +92,8 @@ Only after all eight checks does the request reach access control ([08](08-acces
 
 The receiver MUST record the nonce only after step 8 has passed. Recording it earlier would let a forged request that copies a real nonce make the real request fail.
 
+Every process that answers for one server name MUST share the nonce record, so that a request replayed to another process of the same server fails step 5. The same holds for the stored results of transactions ([06](06-conversations.md#4-sending-and-ordering)): a repeated `txnId` gets the stored answer whichever process receives it.
+
 ### 3.2 Target URI
 
 `@target-uri` is the absolute URI the sender requested: `https://`, the authority, then the path and query exactly as sent.

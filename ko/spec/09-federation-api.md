@@ -49,6 +49,16 @@
 
 서버는 보낸 서버마다 속도를 제한하고, `retryAfterMs`와 HTTP `Retry-After` 헤더를 담아 429 `HAIL_RATE_LIMITED`로 답하는 것이 좋다(SHOULD). 클라이언트는 적어도 그만큼 기다려야 한다(MUST). 일시적인 오류(5xx, 시간 초과, 429)는 길어야 24시간 동안 지수 백오프로 다시 시도한다. 429가 아닌 4xx 오류는 그대로 다시 보내지 않아야 한다(MUST NOT).
 
+아래 값은 보내는 쪽이 속도를 가늠할 수 있게 권하는 기본값이다(RECOMMENDED). 서버는 다른 값을 써도 되지만(MAY), [08](08-access-control.md#3-노크)의 노크 한도는 고정이다.
+
+| 요청 | 세는 단위 | 권하는 한도 |
+|---|---|---|
+| `PUT send` | 보낸 서버 | 분당 600 |
+| `GET resolve/{handle}`, `GET principals/{principalId}/card` | 보낸 서버, 서명이 없으면 클라이언트 주소 | 분당 120 |
+| `GET conversations/{conversationId}/events`, `GET conversations/{conversationId}/state`, `GET media/{serverName}/{mediaId}` | 보낸 서버 | 분당 120 |
+| `GET server`, `GET keys`, `GET /.well-known/hail/server` | 클라이언트 주소 | 분당 60 |
+| A2A 입구 | 부른 주체, 맨 호출자는 클라이언트 주소 | 분당 60 |
+
 ## 5. A2A 입구
 
 `/_hail/a2a/v1/{principalId}`는 주체 하나를 위한 A2A v1.0 HTTP+JSON 엔드포인트다. 그 주체의 Agent Card `supportedInterfaces`에 적힌다([10](10-a2a-binding.md)). 연합 엔드포인트와 A2A 입구를 나눠 두었기 때문에, A2A만 아는 클라이언트는 Hail 묶음을 몰라도 된다.

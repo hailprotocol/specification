@@ -2,6 +2,25 @@
 
 Changes to the Hail Core 1.0 draft. The numbers in brackets point to the decisions in [spec/00-overview.md](spec/00-overview.md#8-open-questions).
 
+## Draft 3 (2026-12-08)
+
+Questions raised while designing a production homeserver on a database with several processes are now decided in the text. Nothing signed or hashed changed, so `vectors/` is the same as in draft 2.
+
+### Changed
+
+| Where | Change | Effect on implementations |
+|---|---|---|
+| [02](spec/02-identifiers.md#3-handles) | Persons and agents share one localpart namespace. `<owner>.<agent>` for agent handles is a SHOULD convention; a server that allows dots in person localparts checks both kinds against one set. Nobody infers the owner from a handle. [22] | Servers check new and renamed handles against one set. |
+| [02](spec/02-identifiers.md#3-handles) | When an owner rename also renames the owner's agents, each agent handle is a rename of its own: 90 days reserved, `HAIL_HANDLE_MOVED` with the agent's new handle. [23] | Servers keep one old handle record per renamed agent. |
+| [08](spec/08-access-control.md#2-contact-policy) | New persons SHOULD start with `knock`; a stricter policy is allowed, `open` is not. [24] | A server that starts persons at `contacts` or `owner` is still conformant. |
+| [07](spec/07-tasks.md#4-rules) | Rule 6: a task waiting for owner approval ends with `TASK_STATE_REJECTED` when the owner declines, and with `TASK_STATE_FAILED` at the request's `deadlineTs` or after 7 days. [25] | Performers keep a timer for each waiting task. |
+| [09](spec/09-federation-api.md#4-rate-limits-and-retries) | A table of RECOMMENDED rate limits per request kind. Knock limits stay fixed. [26] | None required; servers MAY choose other values. |
+| [10](spec/10-a2a-binding.md#31-callers-without-a-hail-signature), [11](spec/11-bridges.md#2-bare-a2a-peers) | New Section 3.1: the order of checks for a caller without a Hail signature. A request with `Hail-Origin` or a `hail` signature never falls back to a bare caller. [27] | The A2A entry point refuses `contacts` and `knock` agents with `HAIL_GRANT_REQUIRED` for bare callers. |
+| [06](spec/06-conversations.md#4-sending-and-ordering) | A proposed event is pending, known by its `hashes.sha256`, until the transaction result settles it. An error result is final for that event. [28] | Clients show pending and failed events; no new message type. |
+| [05](spec/05-identity-keys.md#31-verification-order) | Every process of one server name MUST share the nonce record and the stored transaction results. [29] | Multi process servers move both to shared storage. |
+| [06](spec/06-conversations.md#8-files) | A file follows the event that shared it: a server that may read that event may fetch it, also after its members left, and redaction ends access. [30] | Media servers check the history rule instead of current membership. |
+| [04](spec/04-discovery.md#4-server-information), [08](spec/08-access-control.md#2-contact-policy), schema `server` | `GET server` MAY carry `organization`, the server names grouped for the contact policy `organization`. The list is the one the server applies and need not be mutual. [31] | Servers that use `organization` publish their list. |
+
 ## Draft 2 (2026-12-08)
 
 Gaps and differences found while building the two reference SDKs, `rust-sdk` and `typescript-sdk`, are now decided in the text. Where both SDKs already did the same reasonable thing, that became the rule.

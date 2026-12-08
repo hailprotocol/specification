@@ -73,8 +73,11 @@ Persons and services have cards too. A person card carries no skills and points 
   "software": { "name": "ara", "version": "1.0.7" },
   "specVersions": ["1.0"],
   "conversationVersions": ["1"],
-  "extensions": ["https://hailprotocol.org/ext/v1"]
+  "extensions": ["https://hailprotocol.org/ext/v1"],
+  "organization": ["example.org"]
 }
 ```
+
+`organization` is optional. It lists the server names that the operator groups with this one for the contact policy `organization` ([08](08-access-control.md#2-contact-policy)).
 
 `GET /_hail/federation/v1/keys` returns the server keys ([05](05-identity-keys.md)).

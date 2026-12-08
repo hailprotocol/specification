@@ -63,6 +63,8 @@ The tilde marks a server generated opaque value. Because `~` is not allowed in a
 2. A homeserver MAY let an owner rename a handle. The old handle MUST stay reserved for 90 days and MUST NOT be given to another principal during that time. During those 90 days `resolve` on the old handle answers `HAIL_HANDLE_MOVED` ([04](04-discovery.md)).
 3. The localpart `_` is reserved for bridged bare A2A peers ([11](11-bridges.md)). Localparts that start with `hail` are reserved for future use by this specification.
 4. Servers MUST store principal IDs, not handles, in grants, events, memberships, audit records and caches. A handle is resolved at the edge and then dropped.
+5. Persons and agents share one localpart namespace on a server. Agent handles SHOULD follow the convention `<owner localpart>.<agent name>`, as in `@krisamin.assistant:ara.ax`; agents on a device use `<device>.<agent>` ([11](11-bridges.md#3-local-agents-acp)). This is a convention, not a rule. A server that lets person localparts contain a dot MUST check every new or renamed handle, of either kind, against the same set. Receivers MUST NOT infer the owner from the shape of a handle; the owner is `owner` in the card ([10](10-a2a-binding.md#1-the-hail-extension)).
+6. When an owner's handle changes and the server renames the owner's agents to match, each changed agent handle is a rename of its own under rule 2: the old agent handle stays reserved for 90 days, and `resolve` on it answers `HAIL_HANDLE_MOVED` with that agent's new handle.
 
 ## 4. URIs
 

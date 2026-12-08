@@ -100,6 +100,21 @@ The card lists `https://<host>/_hail/a2a/v1/<principalId>` (percent encoded) as 
 
 Hail servers SHOULD send the header `A2A-Extensions: https://hailprotocol.org/ext/v1` on A2A requests between each other, as A2A Section 14 describes, to show that both sides speak Hail.
 
+### 3.1 Callers without a Hail signature
+
+A request to the entry point that carries a `Hail-Origin` header or a `hail` signature is a Hail request. It MUST pass the whole verification order of [05](05-identity-keys.md#31-verification-order), and a failure is 401 `HAIL_UNAUTHORIZED`; it never falls back to being treated as a bare caller. Any other request comes from a bare A2A caller, and the order of checks ([08](08-access-control.md#1-order-of-checks)) applies to it as follows.
+
+| Step | For a bare caller |
+|---|---|
+| 1 | The operator MAY refuse bare callers altogether, or by client address, with 403 `HAIL_FORBIDDEN`. |
+| 2 | There is no server signature. If the card declares A2A `securitySchemes`, the caller authenticates with one of them, or gets 401 `HAIL_UNAUTHORIZED`. |
+| 3 | Blocks name principals, owners and servers. A bare caller has none of them, so blocks do not apply; step 1 is the way to keep one out. |
+| 4 | `owner` and `organization`: 404 `HAIL_NOT_FOUND`. `contacts` and `knock`: 403 `HAIL_GRANT_REQUIRED`, because a bare caller cannot knock. `open`: go on. |
+| 5 | There is no membership to check. The homeserver records the exchange in a conversation it hosts, with a bridged principal for the caller ([11](11-bridges.md#2-bare-a2a-peers)). |
+| 6 | A bare caller is never the grantee of a grant, so only skills in `publicSkills` pass. Anything else gets 403 `HAIL_GRANT_REQUIRED`. |
+| 7 | Rate limits count per client address ([09](09-federation-api.md#4-rate-limits-and-retries)). A bare request carries no `chain`. |
+| 8 | As for every outside request ([08](08-access-control.md#8-outside-text-is-data)). |
+
 ## 4. Mapping
 
 | A2A | Hail event |

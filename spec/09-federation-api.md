@@ -49,6 +49,16 @@ Identifiers in paths are percent encoded (RFC 3986), so `@` becomes `%40` and `:
 
 Servers SHOULD limit each origin server and answer 429 `HAIL_RATE_LIMITED` with `retryAfterMs` and an HTTP `Retry-After` header. Clients MUST wait at least that long. Transient errors (5xx, timeouts, 429) are retried with exponential backoff for at most 24 hours. Errors in the 4xx range other than 429 MUST NOT be retried unchanged.
 
+The limits below are RECOMMENDED defaults, so that senders can plan their rate. A server MAY choose others; the knock limits in [08](08-access-control.md#3-knock) are fixed.
+
+| Requests | Counted per | Recommended limit |
+|---|---|---|
+| `PUT send` | Origin server | 600 per minute |
+| `GET resolve/{handle}`, `GET principals/{principalId}/card` | Origin server, or client address when unsigned | 120 per minute |
+| `GET conversations/{conversationId}/events`, `GET conversations/{conversationId}/state`, `GET media/{serverName}/{mediaId}` | Origin server | 120 per minute |
+| `GET server`, `GET keys`, `GET /.well-known/hail/server` | Client address | 60 per minute |
+| A2A entry point | The calling principal, or the client address of a bare caller | 60 per minute |
+
 ## 5. The A2A entry point
 
 `/_hail/a2a/v1/{principalId}` is an A2A v1.0 HTTP+JSON endpoint for one principal. It is listed in that principal's Agent Card under `supportedInterfaces` ([10](10-a2a-binding.md)). Federation endpoints and the A2A entry point are kept apart so that plain A2A clients never need to know about Hail transactions.
