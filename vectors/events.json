@@ -324,6 +324,158 @@
         "content": {}
       },
       "redactedEventIdMatches": true
+    },
+    {
+      "name": "group-task-request-with-performer",
+      "originKey": "ara.ax ed25519:2026a",
+      "hostKey": "example.com ed25519:2026a",
+      "unsignedEvent": {
+        "type": "hail.task.request",
+        "conversation": "!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com",
+        "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+        "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "originTs": 1796709612000,
+        "chain": {
+          "hops": 1,
+          "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+          "via": [
+            "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+          ]
+        },
+        "content": {
+          "taskId": "^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax",
+          "skill": "schedule.find-time",
+          "performer": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+          "input": [
+            {
+              "text": "Find 30 minutes for the three of us on Thursday.",
+              "mediaType": "text/plain"
+            }
+          ]
+        }
+      },
+      "contentHashInput": "{\"chain\":{\"hops\":1,\"root\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"via\":[\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\"]},\"content\":{\"input\":[{\"mediaType\":\"text/plain\",\"text\":\"Find 30 minutes for the three of us on Thursday.\"}],\"performer\":\"@~01M996Y7N38PR21BYY870PFZ44:example.com\",\"skill\":\"schedule.find-time\",\"taskId\":\"^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax\"},\"conversation\":\"!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com\",\"onBehalfOf\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"originTs\":1796709612000,\"sender\":\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\",\"type\":\"hail.task.request\"}",
+      "contentHash": "dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c",
+      "originSigningInput": "{\"chain\":{\"hops\":1,\"root\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"via\":[\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\"]},\"content\":{\"performer\":\"@~01M996Y7N38PR21BYY870PFZ44:example.com\",\"skill\":\"schedule.find-time\",\"taskId\":\"^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax\"},\"conversation\":\"!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com\",\"hashes\":{\"sha256\":\"dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c\"},\"onBehalfOf\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"originTs\":1796709612000,\"sender\":\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\",\"type\":\"hail.task.request\"}",
+      "originSignature": "e6Z7EOYfj3ahyGY4T17SpmRoytwx3aIkNNN7pgfYsJGBMB_fD3f385UTDofZmZU2B_NcMg9VKp3bF7zVWKc3Cw",
+      "proposedEvent": {
+        "type": "hail.task.request",
+        "conversation": "!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com",
+        "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+        "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "originTs": 1796709612000,
+        "chain": {
+          "hops": 1,
+          "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+          "via": [
+            "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+          ]
+        },
+        "content": {
+          "taskId": "^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax",
+          "skill": "schedule.find-time",
+          "performer": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+          "input": [
+            {
+              "text": "Find 30 minutes for the three of us on Thursday.",
+              "mediaType": "text/plain"
+            }
+          ]
+        },
+        "hashes": {
+          "sha256": "dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c"
+        },
+        "signatures": {
+          "origin": {
+            "server": "ara.ax",
+            "keyId": "ed25519:2026a",
+            "sig": "e6Z7EOYfj3ahyGY4T17SpmRoytwx3aIkNNN7pgfYsJGBMB_fD3f385UTDofZmZU2B_NcMg9VKp3bF7zVWKc3Cw"
+          }
+        }
+      },
+      "depth": 7,
+      "hostSigningInput": "{\"chain\":{\"hops\":1,\"root\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"via\":[\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\"]},\"content\":{\"performer\":\"@~01M996Y7N38PR21BYY870PFZ44:example.com\",\"skill\":\"schedule.find-time\",\"taskId\":\"^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax\"},\"conversation\":\"!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com\",\"depth\":7,\"hashes\":{\"sha256\":\"dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c\"},\"onBehalfOf\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"originTs\":1796709612000,\"sender\":\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\",\"type\":\"hail.task.request\"}",
+      "hostSignature": "wUJy9fXmbPwhAK4JBb_lV1svvlt9TgWg9Ya_4LXHk0ZxxFB5oXuIjYaLESvXFDq4q6GcZcD6a-N4HKCoON-0CA",
+      "eventId": "$xUqUA2HAtIQe6_ELcB4Ho0iSUMHE4_26NwTSernCM6g",
+      "finalEvent": {
+        "type": "hail.task.request",
+        "conversation": "!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com",
+        "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+        "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "originTs": 1796709612000,
+        "chain": {
+          "hops": 1,
+          "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+          "via": [
+            "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+          ]
+        },
+        "content": {
+          "taskId": "^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax",
+          "skill": "schedule.find-time",
+          "performer": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
+          "input": [
+            {
+              "text": "Find 30 minutes for the three of us on Thursday.",
+              "mediaType": "text/plain"
+            }
+          ]
+        },
+        "hashes": {
+          "sha256": "dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c"
+        },
+        "signatures": {
+          "origin": {
+            "server": "ara.ax",
+            "keyId": "ed25519:2026a",
+            "sig": "e6Z7EOYfj3ahyGY4T17SpmRoytwx3aIkNNN7pgfYsJGBMB_fD3f385UTDofZmZU2B_NcMg9VKp3bF7zVWKc3Cw"
+          },
+          "host": {
+            "server": "example.com",
+            "keyId": "ed25519:2026a",
+            "sig": "wUJy9fXmbPwhAK4JBb_lV1svvlt9TgWg9Ya_4LXHk0ZxxFB5oXuIjYaLESvXFDq4q6GcZcD6a-N4HKCoON-0CA"
+          }
+        },
+        "depth": 7,
+        "eventId": "$xUqUA2HAtIQe6_ELcB4Ho0iSUMHE4_26NwTSernCM6g"
+      },
+      "redactedEvent": {
+        "type": "hail.task.request",
+        "conversation": "!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com",
+        "sender": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
+        "onBehalfOf": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+        "originTs": 1796709612000,
+        "depth": 7,
+        "chain": {
+          "hops": 1,
+          "root": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+          "via": [
+            "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax"
+          ]
+        },
+        "hashes": {
+          "sha256": "dLIS3dKt-ZNL1sqJIAlsWctmEzyKv-kxOb2CJ1g5u1c"
+        },
+        "eventId": "$xUqUA2HAtIQe6_ELcB4Ho0iSUMHE4_26NwTSernCM6g",
+        "signatures": {
+          "origin": {
+            "server": "ara.ax",
+            "keyId": "ed25519:2026a",
+            "sig": "e6Z7EOYfj3ahyGY4T17SpmRoytwx3aIkNNN7pgfYsJGBMB_fD3f385UTDofZmZU2B_NcMg9VKp3bF7zVWKc3Cw"
+          },
+          "host": {
+            "server": "example.com",
+            "keyId": "ed25519:2026a",
+            "sig": "wUJy9fXmbPwhAK4JBb_lV1svvlt9TgWg9Ya_4LXHk0ZxxFB5oXuIjYaLESvXFDq4q6GcZcD6a-N4HKCoON-0CA"
+          }
+        },
+        "content": {
+          "taskId": "^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax",
+          "skill": "schedule.find-time",
+          "performer": "@~01M996Y7N38PR21BYY870PFZ44:example.com"
+        }
+      },
+      "redactedEventIdMatches": true
     }
   ]
 }

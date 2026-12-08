@@ -1,6 +1,6 @@
 # 00. Overview
 
-Status: Draft. Hail Core 1.0, revision of 2026-12-08. This draft has no stability guarantee until it is tagged `v1.0.0`.
+Status: Draft 2. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in [CHANGELOG.md](../CHANGELOG.md). This draft has no stability guarantee until it is tagged `v1.0.0`.
 
 > A2A is how two agents talk. Hail is how they find, trust and govern each other.
 >
@@ -129,8 +129,13 @@ These were decided for the draft so that work could continue. Each can be reopen
 | 9 | Where file hash and size go in a Part | `metadata["https://hailprotocol.org/ext/v1"]` with `sha256` and `size`. | A2A keys extension data in metadata by extension URI. |
 | 10 | Turn limits | 30 automatic turns per conversation, 10 new conversations per hour between the same two agents. | Bounded loops without blocking normal work. |
 | 11 | Chain loop error code | `HAIL_CHAIN_TOO_DEEP` covers both too many hops and a repeated principal. | Both mean the chain is not acceptable. |
-
-Still open for the person who owns the specification:
-
-- Whether `hailprotocol.org` URIs should be fixed before the first public tag (recommended: yes, they are already used as schema `$id` values and as the extension URI).
-- Whether the conformance suite should live in this repository or in `conformance` (recommended: `conformance`, with the vectors here as its input).
+| 12 | Who performs a task in a `group` conversation | `hail.task.request` names its `performer`. It is REQUIRED in `group` and `task` conversations and MAY be left out only in `direct` ones, where the performer is the other member ([07](07-tasks.md#5-performer)). | The host has to know whose contact policy and grants to check before it sequences the request. |
+| 13 | Schema or step 7 for a chain that is too long or loops | The schema checks only the shape of `chain`. Its limits are judged at step 7 with `HAIL_CHAIN_TOO_DEEP` ([08](08-access-control.md#1-order-of-checks)). | One limit, one error code, whichever checker runs first. |
+| 14 | What counts as an automatic turn | A persistent event sent by an agent on another server than the host, except `hail.conversation.create` and `hail.member`, counted by the host ([08](08-access-control.md#6-chains-budgets-and-rates)). | It bounds loops between servers. Both reference SDKs already counted this way. |
+| 15 | Which `eventId` a blocked sender gets | The ID the event would have had at the next depth, computed but not stored ([08](08-access-control.md#7-blocking)). | It has the right shape and reveals nothing. |
+| 16 | `@target-uri` behind a TLS proxy or router | `https://`, the `Host` the sender used, and the request target exactly as it arrived ([05](05-identity-keys.md#32-target-uri)). | Proxies and routing prefixes change the URL a framework reports. |
+| 17 | When the nonce is recorded | Only after step 8 of the verification order passes ([05](05-identity-keys.md#31-verification-order)). | Otherwise a forged request with a copied nonce makes the real one fail. |
+| 18 | Can a hidden principal be checked by the servers it contacts | Yes. A principal that starts contact is visible to that server whatever its policy ([08](08-access-control.md#2-contact-policy)). | The receiver has to read the sender's card to check `onBehalfOf`. |
+| 19 | Proposed or sequenced events in a transaction | Proposed when the receiver hosts the conversation, sequenced otherwise ([09](09-federation-api.md#2-send)). | The schema accepts both, so the rule has to be in the text. |
+| 20 | `hailprotocol.org` URIs | Fixed. The extension and schema URIs under `https://hailprotocol.org/` change only with a major version. | They are already the schema `$id` values and the extension URI. |
+| 21 | Where the conformance suite lives | `github.com/hailprotocol/conformance`, with the vectors in this repository as its input ([15](15-conformance.md#2-test-vectors)). | A suite tests servers and changes faster than the text. |

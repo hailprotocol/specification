@@ -24,7 +24,7 @@
 | 코드 | HTTP | 언제 |
 |---|---|---|
 | `HAIL_BAD_REQUEST` | 400 | 본문이 올바른 JSON이 아니거나 스키마에 맞지 않음 |
-| `HAIL_BAD_EVENT` | 400 | 이벤트 검증 실패: 서명, 해시, `onBehalfOf`, 상태 흐름, 잘못된 보낸 쪽 |
+| `HAIL_BAD_EVENT` | 400 | 이벤트 검증 실패: 스키마, 서명, 해시, `onBehalfOf`, `performer`, 상태 흐름, 잘못된 보낸 쪽 |
 | `HAIL_UNKNOWN_VERSION` | 400 | 지원하지 않는 API, 스펙, 대화 버전 |
 | `HAIL_UNAUTHORIZED` | 401 | 요청 서명이 없거나 틀림 |
 | `HAIL_FORBIDDEN` | 403 | 서버 ACL, 멤버 아님, 이 이벤트 종류를 보낼 수 없음 |

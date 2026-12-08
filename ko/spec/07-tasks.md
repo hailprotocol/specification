@@ -14,7 +14,7 @@ requester agent            conversation host            performer agent
       |  <------  hail.task.status TASK_STATE_COMPLETED  ---|
 ```
 
-1. 요청하는 쪽이 새 `taskId`, 원하는 A2A 스킬 ID, 입력 파트, 그리고 선택으로 `grantId`와 `budget`을 담아 `hail.task.request`를 보낸다.
+1. 요청하는 쪽이 새 `taskId`, 일을 맡길 `performer`(5절), 원하는 A2A 스킬 ID, 입력 파트, 그리고 선택으로 `grantId`와 `budget`을 담아 `hail.task.request`를 보낸다.
 2. 일을 하는 쪽의 홈서버가 접근 제어([08](08-access-control.md))를 돌린다. 통과하면 요청을 에이전트에게 넘긴다. 보통은 로컬 입구([10](10-a2a-binding.md))를 거친 A2A `SendMessage`다.
 3. 일을 하는 쪽은 `hail.task.status`로 상태를 알리고, 원하면 `hail.task.progress` 신호를 흘려보내고, 결과는 `hail.task.artifact`로 건넨다.
 4. 요청한 쪽, 또는 양쪽의 주인은 `hail.task.cancel`을 보낼 수 있다.
@@ -79,3 +79,12 @@ requester agent            conversation host            performer agent
 3. 끝 상태 뒤에 같은 일의 상태나 결과 이벤트가 오면 `HAIL_BAD_EVENT`로 거절해야 한다(MUST).
 4. 허가를 거두면, 일을 하는 쪽 서버는 그 허가에 기대던 진행 중인 일을 모두 취소하고 `TASK_STATE_CANCELED`를 보내야 한다(MUST).
 5. 큰 결과는 인라인 파트가 아니라 파일([06](06-conversations.md#8-파일))로 보내는 것이 좋다(SHOULD).
+
+## 5. 일을 하는 쪽
+
+`hail.task.request`의 `performer`는 일을 맡기려는 에이전트의 주체 ID다.
+
+1. `group`과 `task` 대화에서는 `performer`가 필수다(REQUIRED). `direct` 대화에서는 빼도 되고(MAY), 그때는 다른 한 멤버가 일을 하는 쪽이다. 보내는 쪽은 늘 채우는 것이 좋다(SHOULD).
+2. 일을 하는 쪽은 대화에 들어와 있는 멤버여야 하고(MUST), 보낸 쪽 자신이면 안 된다(MUST NOT). 호스트는 이것을 어긴 요청, 그리고 필수인 곳에서 `performer`를 뺀 요청을 `HAIL_BAD_EVENT`로 거절해야 한다(MUST).
+3. 접근 제어의 4단계와 6단계([08](08-access-control.md#1-확인-순서))는 일을 하는 쪽을 두고 본다. 그 연락 정책과, 그에게 쓰라고 발급된 허가다.
+4. `performer`는 가림 뒤에도 남는다([06](06-conversations.md#5-해시-서명-이벤트-id)). 그래서 입력이 지워진 뒤에도 일을 하는 쪽만 일의 상태를 알린다는 규칙을 확인할 수 있다.

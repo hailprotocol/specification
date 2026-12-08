@@ -9,7 +9,7 @@ A homeserver MUST evaluate every incoming request and event in this order and st
 | Step | Check | On failure |
 |---|---|---|
 | 1 | Server ACL: is the origin server allowed at all (operator deny list, federation off) | 403 `HAIL_FORBIDDEN` |
-| 2 | Request signature ([05](05-identity-keys.md#31-verification-order)), then event signatures | 401 `HAIL_UNAUTHORIZED`, or `HAIL_BAD_EVENT` for an event |
+| 2 | Request signature ([05](05-identity-keys.md#31-verification-order)), then event schema and signatures | 401 `HAIL_UNAUTHORIZED`, or `HAIL_BAD_EVENT` for an event |
 | 3 | Block: has the target principal or its owner blocked the sender, its owner or its server | Accept and drop silently (Section 7) |
 | 4 | Contact policy of the target (Section 2) | 404 `HAIL_NOT_FOUND` or 403 `HAIL_KNOCK_REQUIRED` |
 | 5 | Membership: is the sender a member of the conversation (or invited, for a join) | 403 `HAIL_FORBIDDEN` |
@@ -18,6 +18,8 @@ A homeserver MUST evaluate every incoming request and event in this order and st
 | 8 | Execution: the agent runs with the intersection of the grant and the agent's own permissions | Task reports `TASK_STATE_AUTH_REQUIRED` or `TASK_STATE_FAILED` |
 
 Step 8 means a grant can never give an outside caller more than the agent itself may do, and the agent can never use more than the grant allows for that caller.
+
+The event schema belongs to step 2, but the limits on `chain` do not: the schema checks only the shape of `chain`, and a chain that is too long or repeats a principal is refused at step 7 with `HAIL_CHAIN_TOO_DEEP`. For `hail.task.request`, steps 4 and 6 look at its `performer` ([07](07-tasks.md#5-performer)).
 
 ## 2. Contact policy
 
@@ -32,6 +34,8 @@ Each principal has one contact policy, published in its card ([10](10-a2a-bindin
 | `open` | Anyone may send messages; tasks still need a grant unless the skill is listed in `publicSkills` | Visible |
 
 New agents MUST start with `owner`. Changing the policy is an owner action.
+
+The policy limits who may start contact. A principal that starts contact itself, by sending a knock or an event to a principal on another server, becomes visible to that server: `resolve` and its card MUST answer that server as they would for a `knock` principal, so that the receiver can read the card and check `onBehalfOf`. This lasts as long as the principal's server keeps the record of that contact.
 
 ## 3. Knock
 
@@ -141,11 +145,15 @@ Delegation creates chains: a person asks their assistant, the assistant asks an 
 | New conversations between the same two agents | 10 per hour |
 | Cost | Each server pays for its own agents; budgets only cap them |
 
+Automatic turns are counted by the conversation host. An automatic turn is a persistent event whose sender is an agent (it carries `onBehalfOf`) on a server other than the host, except `hail.conversation.create` and `hail.member`. The limit is 30, or the smallest `maxTurnsPerConversation` among the live grants that let the sender or its owner reach the host's agents in the conversation, whichever is lower. The host refuses the event that would go past the limit with `HAIL_BUDGET_EXCEEDED`; events that are not automatic turns are still accepted.
+
 Across servers Hail is strict about who may start a conversation, and allows a fair number of turns once a grant exists, because the grant and the budget already bound the cost. A server MAY set lower limits for its own agents.
 
 ## 7. Blocking
 
 When a principal blocks a sender, its server keeps accepting the sender's requests and events with normal success answers and then drops them. Knocks from a blocked sender are answered `declined` with `answer: decline`. The word `block` never leaves the blocking server. This keeps a blocked party from probing or retrying around the block.
+
+For an event, the success answer carries the `eventId` the event would have had at the next depth. The host computes it as in [06](06-conversations.md#5-hashes-signatures-and-the-event-id), then stores nothing and does not advance the depth.
 
 ## 8. Outside text is data
 

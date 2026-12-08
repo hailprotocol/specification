@@ -7,7 +7,7 @@ Discovery turns an address into three things: the host and port that serve the f
 Given a server name `S` without a port:
 
 1. **Well-known.** `GET https://S/.well-known/hail/server`. If the answer is 200 with a JSON body like the one below, the federation API is at the given host and port (443 if no port is given).
-2. **SRV.** Otherwise look up `_hail._tcp.S` SRV records (RFC 2782) and use them in priority and weight order.
+2. **SRV.** Otherwise look up `_hail._tcp.S` SRV records (RFC 2782) and use them in priority and weight order. Within one priority, clients SHOULD use the weighted random selection of RFC 2782; a fixed order by descending weight MAY be used where results must be repeatable, as in tests.
 3. **Default.** Otherwise use `S:443`.
 
 If `S` carries a port, skip steps 1 and 2 and connect to that port directly.
@@ -24,7 +24,7 @@ Rules:
 1. The TLS certificate presented by the target host MUST be valid for that host (the delegated name, not `S`). The well-known file itself MUST be fetched over HTTPS with a certificate valid for `S`.
 2. Clients MUST NOT follow HTTP redirects when fetching the well-known file.
 3. Clients MUST refuse targets that resolve to loopback, link local, private (RFC 1918, RFC 4193) or otherwise non public addresses, unless an operator has configured an explicit exception for testing.
-4. A successful result SHOULD be cached for the `Cache-Control` max-age of the well-known answer (or the SRV TTL), clamped to between 1 hour and 48 hours. A failure SHOULD be cached for 10 minutes.
+4. A successful result SHOULD be cached for the `Cache-Control` max-age of the well-known answer (or the SRV TTL), clamped to between 1 hour and 48 hours. When the resolver does not report the SRV TTL, 1 hour is used. A failure SHOULD be cached for 10 minutes.
 5. The delegated host only serves the API. Identifiers keep using the server name: `@jeamxn.assistant:example.com` stays `example.com` even though the requests go to `hail.example.com`.
 
 ## 2. From handle to principal

@@ -83,12 +83,23 @@ A receiver MUST check, in this order, and answer 401 `HAIL_UNAUTHORIZED` at the 
 2. `alg` is `ed25519` and `keyid` names the server in `Hail-Origin`.
 3. `Hail-Destination` is this server's name.
 4. Now is not before `created` minus 60 seconds and not after `expires`; `expires` minus `created` is at most 300.
-5. The nonce has not been seen from this origin within the last 10 minutes.
+5. The nonce has not been seen from this origin within the last 10 minutes. This step only looks; it does not record the nonce.
 6. `Content-Digest` matches the received body.
 7. The key is current, or old with `expiredTs` after `created`, and not revoked.
 8. The signature verifies over the reconstructed signature base.
 
 Only after all eight checks does the request reach access control ([08](08-access-control.md)).
+
+The receiver MUST record the nonce only after step 8 has passed. Recording it earlier would let a forged request that copies a real nonce make the real request fail.
+
+### 3.2 Target URI
+
+`@target-uri` is the absolute URI the sender requested: `https://`, the authority, then the path and query exactly as sent.
+
+1. The authority is the federation host found by discovery ([04](04-discovery.md)), in lower case, with the port only when it is not 443. When the server name is delegated, it is the delegated host (`hail.example.com`), not the server name.
+2. The sender puts the same authority in the `Host` header.
+3. The receiver rebuilds the URI from the `Host` header and the request target as it arrived, before any percent decoding, removal of a routing prefix or other rewriting. The query string is part of it, so `GET conversations/{id}/events?from=4` is signed with its query.
+4. A receiver behind a TLS proxy uses the scheme `https` and the `Host` the sender used. If the proxy changes the `Host` header or the path, the receiver MUST be configured with its public authority and path prefix and use those instead.
 
 ## 4. Event signatures
 

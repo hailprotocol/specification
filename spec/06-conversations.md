@@ -100,7 +100,7 @@ Unknown top level fields MUST be kept and are covered by the content hash, but a
 | `hail.conversation.tombstone` | `successor` conversation ID, optional `reason` | Creator, or the host operator |
 | `hail.member` | `membership` (`invite`, `join`, `leave`, `remove`), `principal`, optional `reason` | `invite` and `remove`: members allowed by config; `join`: the invited principal; `leave`: the principal itself |
 | `hail.message` | `parts` (A2A Parts), optional `replyTo` event ID, optional `taskId` | Members |
-| `hail.task.request` | `taskId`, `skill`, `input` (Parts), optional `grantId`, optional `budget` | Members ([07](07-tasks.md)) |
+| `hail.task.request` | `taskId`, `skill`, `input` (Parts), `performer` (optional only in `direct` conversations), optional `grantId`, optional `budget` | Members ([07](07-tasks.md)) |
 | `hail.task.status` | `taskId`, `state`, `reason` (only for auth required), optional `message` | Performer of the task |
 | `hail.task.artifact` | `taskId`, `artifact` (A2A Artifact), optional `append`, `lastChunk` | Performer |
 | `hail.task.cancel` | `taskId`, optional `reason` | Requester, or the owner of either side |
@@ -152,7 +152,7 @@ The redacted event keeps these top level fields: `type`, `conversation`, `sender
 | `hail.conversation.config` | `joinRule`, `historyVisibility` |
 | `hail.conversation.tombstone` | `successor` |
 | `hail.member` | `membership`, `principal` |
-| `hail.task.request` | `taskId`, `skill` |
+| `hail.task.request` | `taskId`, `skill`, `performer` |
 | `hail.task.status` | `taskId`, `state` |
 | `hail.task.artifact`, `hail.task.cancel` | `taskId` |
 | `hail.redaction` | `redacts` |

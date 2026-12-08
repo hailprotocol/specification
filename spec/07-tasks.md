@@ -14,7 +14,7 @@ requester agent            conversation host            performer agent
       |  <------  hail.task.status TASK_STATE_COMPLETED  ---|
 ```
 
-1. The requester sends `hail.task.request` with a new `taskId`, the A2A skill ID it wants, the input Parts and optionally a `grantId` and a `budget`.
+1. The requester sends `hail.task.request` with a new `taskId`, the `performer` it asks (Section 5), the A2A skill ID it wants, the input Parts and optionally a `grantId` and a `budget`.
 2. The performer's homeserver runs access control ([08](08-access-control.md)). If it passes, it hands the request to the agent, usually as an A2A `SendMessage` through the local entry point ([10](10-a2a-binding.md)).
 3. The performer reports progress with `hail.task.status`, streams optional `hail.task.progress` signals and delivers results with `hail.task.artifact`.
 4. The requester, or the owner of either side, may send `hail.task.cancel`.
@@ -79,3 +79,12 @@ The effective limit is the smaller of the requester's budget and the grant const
 3. After a terminal state, further status or artifact events for the same task MUST be rejected with `HAIL_BAD_EVENT`.
 4. When a grant is revoked, the performer's server MUST cancel every running task that relied on it and send `TASK_STATE_CANCELED`.
 5. Large results SHOULD be files ([06](06-conversations.md#8-files)), not inline Parts.
+
+## 5. Performer
+
+`performer` in `hail.task.request` is the principal ID of the agent asked to do the task.
+
+1. In `group` and `task` conversations `performer` is REQUIRED. In a `direct` conversation it MAY be left out, and the performer is then the other member. Senders SHOULD always set it.
+2. The performer MUST be a joined member of the conversation and MUST NOT be the sender. The host MUST reject a request that breaks this, or that leaves `performer` out where it is required, with `HAIL_BAD_EVENT`.
+3. Steps 4 and 6 of access control ([08](08-access-control.md#1-order-of-checks)) are checked for the performer: its contact policy, and the grants issued for it.
+4. `performer` survives redaction ([06](06-conversations.md#5-hashes-signatures-and-the-event-id)), so the rule that only the performer reports on a task can still be checked after the input is gone.

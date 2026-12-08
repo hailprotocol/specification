@@ -27,7 +27,7 @@ Identifiers in paths are percent encoded (RFC 3986), so `@` becomes `%40` and `:
 - `txnId` is 1 to 64 characters of `[A-Za-z0-9._~-]`, unique per origin and destination. A ULID is RECOMMENDED.
 - At most 50 events and 50 ephemeral signals per transaction, and at most 1 MiB (1,048,576 bytes) of body. Larger requests get 413 `HAIL_TOO_LARGE`.
 - The answer is 200 with one result per event, in request order, even if some events failed. A repeated `txnId` returns the stored answer.
-- A participant sends unsequenced events (schema `proposed-event`) to the host. The host sends sequenced events (schema `event`) to participants.
+- A participant sends unsequenced events (schema `proposed-event`) to the host. The host sends sequenced events (schema `event`) to participants. A receiver tells them apart by the conversation ID: for a conversation it hosts, every event MUST be a proposed event; for any other conversation, every event MUST be a sequenced event from its host. Anything else is refused with `HAIL_BAD_EVENT`.
 
 <!-- schema: transaction-result -->
 ```json

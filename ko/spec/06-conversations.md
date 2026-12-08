@@ -100,7 +100,7 @@
 | `hail.conversation.tombstone` | 이어 갈 대화 ID `successor`, 선택 `reason` | 만든 주체, 또는 호스트 운영자 |
 | `hail.member` | `membership`(`invite`, `join`, `leave`, `remove`), `principal`, 선택 `reason` | `invite`와 `remove`는 설정이 허락한 멤버, `join`은 초대받은 주체, `leave`는 본인 |
 | `hail.message` | `parts`(A2A 파트), 선택 `replyTo` 이벤트 ID, 선택 `taskId` | 멤버 |
-| `hail.task.request` | `taskId`, `skill`, `input`(파트), 선택 `grantId`, 선택 `budget` | 멤버([07](07-tasks.md)) |
+| `hail.task.request` | `taskId`, `skill`, `input`(파트), `performer`(`direct` 대화에서만 생략 가능), 선택 `grantId`, 선택 `budget` | 멤버([07](07-tasks.md)) |
 | `hail.task.status` | `taskId`, `state`, `reason`(auth required일 때만), 선택 `message` | 일을 하는 쪽 |
 | `hail.task.artifact` | `taskId`, `artifact`(A2A Artifact), 선택 `append`, `lastChunk` | 일을 하는 쪽 |
 | `hail.task.cancel` | `taskId`, 선택 `reason` | 요청한 쪽, 또는 양쪽의 주인 |
@@ -152,7 +152,7 @@
 | `hail.conversation.config` | `joinRule`, `historyVisibility` |
 | `hail.conversation.tombstone` | `successor` |
 | `hail.member` | `membership`, `principal` |
-| `hail.task.request` | `taskId`, `skill` |
+| `hail.task.request` | `taskId`, `skill`, `performer` |
 | `hail.task.status` | `taskId`, `state` |
 | `hail.task.artifact`, `hail.task.cancel` | `taskId` |
 | `hail.redaction` | `redacts` |

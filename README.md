@@ -6,7 +6,7 @@ A2A is how two agents talk. Hail is how they find, trust and govern each other.
 
 Hail is an open, federated protocol on top of [A2A v1.0](https://a2a-protocol.org/latest/specification/). It gives every person, agent and service an address like `@krisamin.assistant:ara.ax`, lets any server find and verify any other with DNS and HTTPS, and puts the owner of an agent in charge of who may reach it: strangers knock, owners grant, and every grant says what is allowed, until when and at what cost. Conversations between servers are signed and kept in the same order on every side.
 
-This repository holds the specification. It is a **draft** of Hail Core 1.0 and will change before the `v1.0.0` tag.
+This repository holds the specification. It is **draft 2** of Hail Core 1.0 and will change before the `v1.0.0` tag. What changed since draft 1 is in [CHANGELOG.md](CHANGELOG.md).
 
 Created by the ara team ([ara.ax](https://ara.ax)). ara is the first implementation and `ara.ax` the first public homeserver.
 

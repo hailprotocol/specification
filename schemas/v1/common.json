@@ -155,21 +155,20 @@
         "hops": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 4
+          "maximum": 32
         },
         "root": {
           "$ref": "#/$defs/principalId"
         },
         "via": {
           "type": "array",
-          "maxItems": 4,
-          "uniqueItems": true,
+          "maxItems": 32,
           "items": {
             "$ref": "#/$defs/principalId"
           }
         }
       },
-      "description": "Delegation chain (spec/08). hops equals the length of via; a principal never appears twice."
+      "description": "Delegation chain (spec/08). hops equals the length of via. This schema checks the shape only; the limits (4 hops, no principal twice) are judged at access control step 7 with HAIL_CHAIN_TOO_DEEP."
     },
     "part": {
       "type": "object",

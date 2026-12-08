@@ -24,7 +24,7 @@ Errors for single events inside a transaction use the same object under `results
 | Code | HTTP | When |
 |---|---|---|
 | `HAIL_BAD_REQUEST` | 400 | The body is not valid JSON or does not match the schema |
-| `HAIL_BAD_EVENT` | 400 | An event fails validation: signature, hash, `onBehalfOf`, state machine, wrong sender |
+| `HAIL_BAD_EVENT` | 400 | An event fails validation: schema, signature, hash, `onBehalfOf`, `performer`, state machine, wrong sender |
 | `HAIL_UNKNOWN_VERSION` | 400 | Unsupported API, spec or conversation version |
 | `HAIL_UNAUTHORIZED` | 401 | Missing or invalid request signature |
 | `HAIL_FORBIDDEN` | 403 | Server ACL, not a member, not allowed to send this event type |

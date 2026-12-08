@@ -25,6 +25,8 @@ export const P = {
   conv: "!~01M95SJ22CCRV4T91Z5ACM02MZ:example.com",
   task: "^~01M92E30D471SPZKEVYG9RTJK3:ara.ax",
   grant: "%~01M93VNTHNJDM6F2E3RFGEXBB9:example.com",
+  groupConv: "!~01M9C4T2WQ8ZJ5VK0E7NRHD3GA:example.com",
+  groupTask: "^~01M9B2Q7XK4HD8N3RS6VTW0YEF:ara.ax",
 };
 const T0 = 1796709600000; // 2026-12-08T06:00:00Z
 
@@ -116,6 +118,21 @@ const reply = {
   chain: { hops: 1, root: P.owner, via: [P.assistant] },
   content: { parts: [{ text: "화요일 15:00 또는 수요일 16:30이 비어 있어요.", mediaType: "text/plain" }], taskId: P.task },
 };
+// A task request in a group conversation names its performer, which survives redaction (spec/07 Section 5).
+const groupTaskRequest = {
+  type: "hail.task.request",
+  conversation: P.groupConv,
+  sender: P.assistant,
+  onBehalfOf: P.owner,
+  originTs: T0 + 12000,
+  chain: { hops: 1, root: P.owner, via: [P.assistant] },
+  content: {
+    taskId: P.groupTask,
+    skill: "schedule.find-time",
+    performer: P.peerAgent,
+    input: [{ text: "Find 30 minutes for the three of us on Thursday.", mediaType: "text/plain" }],
+  },
+};
 files["events.json"] = {
   description:
     "Event hashing, signing and eventId (spec/06). origin signs the redacted event without depth; the conversation host adds depth and signs; eventId = '$' + base64url(SHA-256(JCS(host signing form))).",
@@ -123,6 +140,7 @@ files["events.json"] = {
   cases: [
     { name: "task-request-from-participant", originKey: "ara.ax ed25519:2026a", hostKey: "example.com ed25519:2026a", ...buildEvent(taskRequest, keys.ara, keys.example, 3) },
     { name: "message-from-host", originKey: "example.com ed25519:2026a", hostKey: "example.com ed25519:2026a", ...buildEvent(reply, keys.example, keys.example, 4) },
+    { name: "group-task-request-with-performer", originKey: "ara.ax ed25519:2026a", hostKey: "example.com ed25519:2026a", ...buildEvent(groupTaskRequest, keys.ara, keys.example, 7) },
   ],
 };
 

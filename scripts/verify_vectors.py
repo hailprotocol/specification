@@ -177,7 +177,7 @@ KEEP_CONTENT = {
     "hail.conversation.config": {"joinRule", "historyVisibility"},
     "hail.conversation.tombstone": {"successor"},
     "hail.member": {"membership", "principal"},
-    "hail.task.request": {"taskId", "skill"},
+    "hail.task.request": {"taskId", "skill", "performer"},
     "hail.task.status": {"taskId", "state"},
     "hail.task.artifact": {"taskId"},
     "hail.task.cancel": {"taskId"},

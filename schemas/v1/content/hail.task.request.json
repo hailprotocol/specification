@@ -18,6 +18,10 @@
     "input": {
       "$ref": "../common.json#/$defs/parts"
     },
+    "performer": {
+      "$ref": "../common.json#/$defs/principalId",
+      "description": "Agent asked to do the task (spec/07 Section 5). Required outside direct conversations; the host checks that rule."
+    },
     "grantId": {
       "$ref": "../common.json#/$defs/grantId"
     },
