@@ -67,6 +67,7 @@ The tilde marks a server generated opaque value. Because `~` is not allowed in a
 6. When an owner's handle changes and the server renames the owner's agents to match, each changed agent handle is a rename of its own under rule 2: the old agent handle stays reserved for 90 days, and `resolve` on it answers `HAIL_HANDLE_MOVED` with that agent's new handle.
 7. The homeserver tells the servers that hold a renamed principal with a signed handle update ([09](09-federation-api.md#6-handle-updates)).
 8. A server that keeps a handle for a principal of another server keeps it with the time it changed, and finds it by the principal ID only. It replaces the handle on a handle update, and whenever a card or `resolve` answer for that principal ID shows another handle; a card or `resolve` answer counts as an update whose `changedTs` is its `handleChangedTs`, so every comparison uses the clock of the principal's homeserver. It MUST NOT carry a grant, membership or any other right from one principal to another because a handle matches.
+9. A display name is the card `name` and nothing else. It carries no right, so changing it makes no event and no handle update. A server that shows the display name of a principal of another server SHOULD keep it from the card for at most one hour, and SHOULD read the card again when it accepts a handle update for that principal.
 
 ## 4. URIs
 

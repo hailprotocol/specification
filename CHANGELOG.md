@@ -4,7 +4,7 @@ Changes to the Hail Core 1.0 draft. The numbers in brackets point to the decisio
 
 ## Draft 5 (2026-12-12)
 
-A `direct` conversation now belongs to its pair of principals, not to the direction of a grant. Draft 4 said only that an accepted knock invites the sender into a conversation, so a pair that knocked both ways ended up with two conversations. Draft 5 reuses the live one and says how two that already exist become one. Nothing signed or hashed changed, so `vectors/` is the same as in draft 4.
+A `direct` conversation now belongs to its pair of principals, not to the direction of a grant. Draft 4 said only that an accepted knock invites the sender into a conversation, so a pair that knocked both ways ended up with two conversations. Draft 5 reuses the live one and says how two that already exist become one, and says how long a peer may show a display name. Nothing signed or hashed changed, so `vectors/` is the same as in draft 4.
 
 ### Changed
 
@@ -12,6 +12,7 @@ A `direct` conversation now belongs to its pair of principals, not to the direct
 |---|---|---|
 | [06](spec/06-conversations.md#11-one-direct-conversation-per-pair), [08](spec/08-access-control.md#3-knock) | Two principals have at most one live `direct` conversation. Before creating one, a server MUST look for a live one of the same pair among the conversations it hosts or holds, and an accepted knock names that one. [35] | Hosts look up a conversation by its pair of principal IDs before creating one. |
 | [06](spec/06-conversations.md#11-one-direct-conversation-per-pair) | Two or more live `direct` conversations of one pair merge: the earliest `hail.conversation.create` survives, then the smaller ID. The host of each other one posts `hail.conversation.tombstone` with `reason` `"merged"` once no task in it is running, then refuses events with `HAIL_FORBIDDEN`. Receivers keep the signed events, show them as part of the survivor, and answer old knocks with the survivor. [36] | Servers that host a losing conversation tombstone it; every server follows a merge tombstone. |
+| [02](spec/02-identifiers.md#3-handles) | Rule 9: a display name is the card `name` only and makes no event. Peers SHOULD keep it at most one hour and SHOULD read the card again when they accept a handle update. [37] | Peers expire cached display names and refetch the card after a handle update. |
 | [15](spec/15-conformance.md#1-levels) | Hail Core covers the pair rule and the merge tombstone for `direct` conversations; tombstones of `group` conversations stay in Hail Group. | Core servers handle a tombstone in `direct` conversations. |
 
 ## Draft 4 (2026-12-11)
