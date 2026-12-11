@@ -51,8 +51,9 @@ Signature: hail=:<base64 signature>:
 
 1. `resolve` MUST require a signed request ([05](05-identity-keys.md)). Unsigned requests get 401 `HAIL_UNAUTHORIZED`.
 2. A principal that does not exist and a principal the caller may not see MUST get the same answer: 404 `HAIL_NOT_FOUND`, with the same body and similar timing. This keeps contact policies from leaking who exists. A principal with contact policy `owner` is never visible to other servers.
-3. A handle renamed within the last 90 days answers 410 `HAIL_HANDLE_MOVED` with the new handle in the error `message` and in a `handle` field, but only if the principal is visible to the caller. Otherwise it answers 404 `HAIL_NOT_FOUND`.
+3. A handle renamed within the last 90 days answers 410 `HAIL_HANDLE_MOVED` with the new handle in the error `message` and in a `handle` field, but only if the principal is visible to the caller. Otherwise it answers 404 `HAIL_NOT_FOUND`. The new handle has the same server name as the old one; a caller MUST treat a `handle` with another server name as `HAIL_NOT_FOUND`.
 4. Callers SHOULD cache the handle to principal mapping for at most 1 hour, and MUST store only the principal ID afterwards.
+5. A caller MUST check that the server name of `principalId` in the answer is the server name of the handle it asked for.
 
 The full worked request, with the signature value, is in `vectors/request-signatures.json` (case `resolve-handle`).
 
@@ -61,6 +62,8 @@ The full worked request, with the signature value, is in `vectors/request-signat
 `GET /_hail/federation/v1/principals/{principalId}/card` returns the A2A v1.0 Agent Card of the principal, with the Hail extension ([10](10-a2a-binding.md)). The card SHOULD be signed with the server key. A signed request MAY receive a richer card than an unsigned one; the A2A `GetExtendedAgentCard` operation remains the way to get the authenticated extended card.
 
 Persons and services have cards too. A person card carries no skills and points to the owner's inbox.
+
+Every card MUST carry the principal ID in the Hail extension ([10](10-a2a-binding.md#1-the-hail-extension)). A caller that keeps anything from a card, signed or not, MUST check that the server name of that principal ID is the server name it fetched the card from, and MUST key what it keeps by the principal ID, never by the handle.
 
 ## 4. Server information
 

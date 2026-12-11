@@ -16,6 +16,8 @@
 | `publicSkills` | 아니오 | 정책이 `open`일 때 허가 없이 누구나 부를 수 있는 스킬 ID |
 | `badge` | 아니오 | 다리가 채운다. `verified`, `card-only`, `local`([11](11-bridges.md)) |
 
+받는 쪽은 `principalId`로 묶는다. `handle`은 보여 줄 이름이고 바뀔 수 있다([02](02-identifiers.md#3-핸들)).
+
 평범한 A2A 클라이언트도 카드를 쓸 수 있게 `required`는 `false`로 두는 것이 좋다(SHOULD).
 
 ## 2. 서명된 카드

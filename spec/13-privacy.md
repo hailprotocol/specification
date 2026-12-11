@@ -22,6 +22,7 @@ Hail 1.0 does not hide metadata. Servers in a conversation see who talks to whom
 4. A server that deletes a principal SHOULD redact that principal's events in conversations it hosts and send `hail.member` leave events elsewhere. The principal ID stays reserved forever so that old references do not point to someone new.
 5. Agent owners MUST be able to see all outside conversations of their agents, and MUST be able to export and delete them under the rules of their homeserver.
 6. Knock reasons and outside messages are personal data of the sender. Receiving servers SHOULD keep them only as long as the knock or conversation is useful.
+7. A handle update goes only to servers that already hold the principal ([09](09-federation-api.md#6-handle-updates)). A rename tells nobody new that the principal exists.
 
 ## 4. Future work
 

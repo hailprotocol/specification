@@ -65,6 +65,8 @@ The tilde marks a server generated opaque value. Because `~` is not allowed in a
 4. Servers MUST store principal IDs, not handles, in grants, events, memberships, audit records and caches. A handle is resolved at the edge and then dropped.
 5. Persons and agents share one localpart namespace on a server. Agent handles SHOULD follow the convention `<owner localpart>.<agent name>`, as in `@krisamin.assistant:ara.ax`; agents on a device use `<device>.<agent>` ([11](11-bridges.md#3-local-agents-acp)). This is a convention, not a rule. A server that lets person localparts contain a dot MUST check every new or renamed handle, of either kind, against the same set. Receivers MUST NOT infer the owner from the shape of a handle; the owner is `owner` in the card ([10](10-a2a-binding.md#1-the-hail-extension)).
 6. When an owner's handle changes and the server renames the owner's agents to match, each changed agent handle is a rename of its own under rule 2: the old agent handle stays reserved for 90 days, and `resolve` on it answers `HAIL_HANDLE_MOVED` with that agent's new handle.
+7. The homeserver tells the servers that hold a renamed principal with a signed handle update ([09](09-federation-api.md#6-handle-updates)).
+8. A server that keeps a handle for a principal of another server keeps it with the time it changed, and finds it by the principal ID only. It replaces the handle on a handle update, and whenever a card or `resolve` answer for that principal ID shows another handle; a handle learned from a card or `resolve` answer counts as changed at the time it was fetched. It MUST NOT carry a grant, membership or any other right from one principal to another because a handle matches.
 
 ## 4. URIs
 

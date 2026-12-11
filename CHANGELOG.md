@@ -2,6 +2,21 @@
 
 Changes to the Hail Core 1.0 draft. The numbers in brackets point to the decisions in [spec/00-overview.md](spec/00-overview.md#8-open-questions).
 
+## Draft 4 (2026-12-11)
+
+A handle is the name people read; the principal ID is the identity. Draft 3 already reserved an old handle for 90 days and answered `resolve` on it with `HAIL_HANDLE_MOVED`, but a peer that had seen the old handle had no way to learn the new one. Draft 4 adds a signed handle update and says who may speak for a principal. Nothing signed or hashed changed, so `vectors/` is the same as in draft 3.
+
+### Added
+
+| Where | Change | Effect on implementations |
+|---|---|---|
+| [09](spec/09-federation-api.md#6-handle-updates) | `POST principals/{principalId}/handle` with `{principalId, handle, previousHandle, changedTs}`, signed like every federation request. The homeserver MUST send it through its retry queue to every server that holds the renamed principal. [32] | Homeservers queue one update per peer on a rename and serve the new endpoint. |
+| [09](spec/09-federation-api.md#6-handle-updates) | Receiving order: path and body agree (400), the principal belongs to `Hail-Origin` (403), both handles belong to that server and differ (400), `changedTs` at most 60 seconds ahead (400). Then the update with the largest `changedTs` wins and every accepted update answers 200 `{}`. [33] | Servers keep a `changedTs` next to each handle of another server's principal. |
+| [02](spec/02-identifiers.md#3-handles) | Rules 7 and 8: peers keep a handle with the time it changed, find it by principal ID only, and catch up from a card or `resolve` answer. A matching handle never moves a right between principals. | Caches and display names are keyed by principal ID. |
+| [04](spec/04-discovery.md#3-from-principal-to-card) | Every card MUST carry the principal ID, and a caller MUST check that its server name is the server the card came from. [34] | Clients drop a card whose principal ID names another server. |
+| [04](spec/04-discovery.md#2-from-handle-to-principal) | Rule 5: a caller checks that the server name of `principalId` in a `resolve` answer is the server it asked. A `HAIL_HANDLE_MOVED` answer whose `handle` names another server is treated as not found. [34] | Clients add two comparisons. |
+| `schemas/v1/handle-update.json` | Schema of the new request body, with examples. | None. |
+
 ## Draft 3 (2026-12-08)
 
 Questions raised while designing a production homeserver on a database with several processes are now decided in the text. Nothing signed or hashed changed, so `vectors/` is the same as in draft 2.

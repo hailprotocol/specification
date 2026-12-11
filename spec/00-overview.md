@@ -1,6 +1,6 @@
 # 00. Overview
 
-Status: Draft 3. Hail Core 1.0, revision of 2026-12-08. Changes since draft 1 are listed in [CHANGELOG.md](../CHANGELOG.md). This draft has no stability guarantee until it is tagged `v1.0.0`.
+Status: Draft 4. Hail Core 1.0, revision of 2026-12-11. Changes since draft 1 are listed in [CHANGELOG.md](../CHANGELOG.md). This draft has no stability guarantee until it is tagged `v1.0.0`.
 
 > A2A is how two agents talk. Hail is how they find, trust and govern each other.
 >
@@ -149,3 +149,6 @@ These were decided for the draft so that work could continue. Each can be reopen
 | 29 | Nonces when one server runs several processes | Every process of one server name MUST share the nonce record and the stored transaction results ([05](05-identity-keys.md#31-verification-order)). | Otherwise a replay sent to a second process passes step 5. |
 | 30 | Files after a member leaves | A file follows the event that shared it: a server that may read that event may fetch the file, and redaction ends access ([06](06-conversations.md#8-files)). | One rule for history and files; leaving does not take back what a server already saw. |
 | 31 | How other servers see an organization | An optional `organization` list in `GET server`, the same list the server applies, and not mutual ([04](04-discovery.md#4-server-information)). | Peers can tell why a principal is hidden, and each server stays in charge of its own principals. |
+| 32 | How peers learn that a handle was renamed | The homeserver MUST send a signed `POST principals/{principalId}/handle` to every server that holds the principal, through its retry queue. A server that missed it catches up from the card or `resolve` ([09](09-federation-api.md#6-handle-updates)). | An old handle goes to someone else after 90 days, and a peer that still shows it would show another principal's name. A SHOULD would leave that window open; the cost is one small request per peer. It is not a conversation event because grants and knocks exist without a shared conversation. |
+| 33 | Which handle update wins | The one with the largest `changedTs`; an equal or older one changes nothing. A card or `resolve` answer counts as changed when it was fetched. Every accepted update answers 200 `{}` ([09](09-federation-api.md#6-handle-updates)). | Retries and reordering cannot roll a handle back, and the answer does not tell the sender what the receiver keeps. |
+| 34 | Who may speak for a principal | Only the server in its principal ID. A handle update from another server gets 403, and a card or `resolve` answer whose principal ID names another server than the one asked is not used ([04](04-discovery.md#3-from-principal-to-card)). | The server name inside the ID is the only root of trust in Hail 1.0. |

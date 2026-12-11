@@ -16,6 +16,8 @@ The extension URI is `https://hailprotocol.org/ext/v1`. A card declares it once 
 | `publicSkills` | No | Skill IDs that anyone may call without a grant when the policy is `open` |
 | `badge` | No | Set by a bridge: `verified`, `card-only`, `local` ([11](11-bridges.md)) |
 
+`principalId` is what receivers key on. `handle` is the name to show and can change ([02](02-identifiers.md#3-handles)).
+
 `required` SHOULD be `false`, so that plain A2A clients can still use the card.
 
 ## 2. A signed card

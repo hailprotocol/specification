@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hailprotocol.org/schema/v1/handle-update.json",
+  "title": "POST /_hail/federation/v1/principals/{principalId}/handle",
+  "description": "A homeserver tells a peer the new handle of one of its principals (spec/09 Section 6). The receiver also checks what a schema cannot: the server names of the three identifiers and Hail-Origin agree, and the two handles differ.",
+  "type": "object",
+  "required": [
+    "principalId",
+    "handle",
+    "previousHandle",
+    "changedTs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "principalId": {
+      "$ref": "common.json#/$defs/principalId"
+    },
+    "handle": {
+      "$ref": "common.json#/$defs/handle"
+    },
+    "previousHandle": {
+      "$ref": "common.json#/$defs/handle"
+    },
+    "changedTs": {
+      "$ref": "common.json#/$defs/ts"
+    }
+  }
+}

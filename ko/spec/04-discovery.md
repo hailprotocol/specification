@@ -51,8 +51,9 @@ Signature: hail=:<base64 signature>:
 
 1. `resolve`는 서명된 요청만 받아야 한다(MUST)([05](05-identity-keys.md)). 서명 없는 요청에는 401 `HAIL_UNAUTHORIZED`로 답한다.
 2. 없는 주체와 호출자가 볼 수 없는 주체에는 똑같이 404 `HAIL_NOT_FOUND`로 답해야 한다(MUST). 본문도 같고 걸리는 시간도 비슷해야 한다. 그래야 연락 정책 때문에 누가 있는지가 새지 않는다. 연락 정책이 `owner`인 주체는 다른 서버에 절대 보이지 않는다.
-3. 최근 90일 안에 이름을 바꾼 핸들은, 호출자에게 그 주체가 보일 때만 410 `HAIL_HANDLE_MOVED`로 답하고 새 핸들을 오류 `message`와 `handle` 칸에 넣는다. 보이지 않으면 404 `HAIL_NOT_FOUND`로 답한다.
+3. 최근 90일 안에 이름을 바꾼 핸들은, 호출자에게 그 주체가 보일 때만 410 `HAIL_HANDLE_MOVED`로 답하고 새 핸들을 오류 `message`와 `handle` 칸에 넣는다. 보이지 않으면 404 `HAIL_NOT_FOUND`로 답한다. 새 핸들의 서버 이름은 옛 핸들과 같다. 호출자는 서버 이름이 다른 `handle`을 `HAIL_NOT_FOUND`로 다뤄야 한다(MUST).
 4. 호출자는 핸들과 주체 ID의 대응을 길어야 1시간 캐시하는 것이 좋고(SHOULD), 그 뒤로는 주체 ID만 저장해야 한다(MUST).
+5. 호출자는 답의 `principalId` 서버 이름이 물어본 핸들의 서버 이름과 같은지 확인해야 한다(MUST).
 
 서명 값까지 다 들어간 전체 요청은 `vectors/request-signatures.json`의 `resolve-handle` 사례에 있다.
 
@@ -61,6 +62,8 @@ Signature: hail=:<base64 signature>:
 `GET /_hail/federation/v1/principals/{principalId}/card`는 Hail 확장이 들어간 그 주체의 A2A v1.0 Agent Card를 돌려준다([10](10-a2a-binding.md)). 카드는 서버 키로 서명하는 것이 좋다(SHOULD). 서명된 요청에는 서명 없는 요청보다 더 많은 내용의 카드를 줘도 된다(MAY). 인증된 확장 카드를 받는 방법은 여전히 A2A의 `GetExtendedAgentCard`다.
 
 사람과 서비스에도 카드가 있다. 사람의 카드에는 스킬이 없고, 주인의 요청함을 가리킨다.
+
+모든 카드는 Hail 확장에 주체 ID를 담아야 한다(MUST)([10](10-a2a-binding.md#1-hail-확장)). 카드에서 무언가를 저장하는 호출자는, 서명 여부와 상관없이, 그 주체 ID의 서버 이름이 카드를 받아 온 서버 이름과 같은지 확인해야 하고(MUST), 저장하는 것은 핸들이 아니라 주체 ID로 묶어야 한다(MUST).
 
 ## 4. 서버 정보
 
