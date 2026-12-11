@@ -4,7 +4,7 @@
 
 | 등급 | 이 등급의 서버가 해야 하는 것(MUST) | 주로 쓰는 곳 |
 |---|---|---|
-| Hail Core | 찾기와 `resolve`([04](04-discovery.md)), 서버 키와 요청 서명([05](05-identity-keys.md)), 호스트와 참여 서버 양쪽으로서 `direct`와 `task` 대화([06](06-conversations.md)), 일([07](07-tasks.md)), 연락 정책, 노크, 허가, 사슬, 예산([08](08-access-control.md)), [09](09-federation-api.md)의 모든 엔드포인트, 카드 확장과 A2A 입구([10](10-a2a-binding.md)), [14](14-errors.md)의 모든 코드 | 모든 홈서버 |
+| Hail Core | 찾기와 `resolve`([04](04-discovery.md)), 서버 키와 요청 서명([05](05-identity-keys.md)), 호스트와 참여 서버 양쪽으로서 `direct`와 `task` 대화와 쌍마다 하나인 `direct` 대화와 합침 tombstone([06](06-conversations.md)), 일([07](07-tasks.md)), 연락 정책, 노크, 허가, 사슬, 예산([08](08-access-control.md)), [09](09-federation-api.md)의 모든 엔드포인트, 카드 확장과 A2A 입구([10](10-a2a-binding.md)), [14](14-errors.md)의 모든 코드 | 모든 홈서버 |
 | Hail Group | Hail Core에 더해, 설정, 초대, 내보내기, 만든 주체의 가림, `historyVisibility`, tombstone을 갖춘 `group` 대화 | 팀과 커뮤니티 서버 |
 | Hail Bridge | Hail Core에 더해, 배지가 붙은 맨 A2A 상대와 로컬 에이전트([11](11-bridges.md)) | 기존 에이전트 앞에 서는 서버 |
 

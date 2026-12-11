@@ -12,6 +12,17 @@ A conversation is an ordered log of events shared by its members. Each conversat
 
 The kind is fixed in `hail.conversation.create` and cannot change.
 
+### 1.1 One `direct` conversation per pair
+
+Two principals have at most one live `direct` conversation, whoever started contact and whichever server hosts it. A grant has a direction (issuer, grantee, agent); a `direct` conversation does not, so the grants in both directions between the same two principals lead into the same conversation.
+
+1. A `direct` conversation is live until it has a `hail.conversation.tombstone`. Its pair is its creator and the other principal it invited, whether or not that principal has joined yet or has left.
+2. Before a server creates a `direct` conversation, it MUST look for a live `direct` conversation with the same pair among the conversations it hosts and those it holds a copy of. If there is one, the server uses it instead: an accepted knock names it as `conversation` in the knock status ([08](08-access-control.md#3-knock)), and a member of the pair that left is invited again.
+3. When a server holds two or more live `direct` conversations with the same pair, for example because both servers accepted a knock at the same time or because they were made before draft 5, they merge into one. The survivor is the one whose `hail.conversation.create` has the smallest `originTs`; on equal times, the smaller conversation ID compared as bytes.
+4. The host of each other conversation MUST post `hail.conversation.tombstone` with the survivor as `successor` and `reason` set to `"merged"` as soon as it holds both, sent by the creator of the conversation. While a task in that conversation is not in a terminal state, the host waits until it is.
+5. A merged conversation takes no more events: its host refuses every event after the merge tombstone with `HAIL_FORBIDDEN`, and the sender continues in `successor`. The host keeps serving `GET conversations/{id}/events` and `state` for it.
+6. A server that receives a merge tombstone keeps the signed events as they are: they keep their conversation ID and are not sequenced again. It SHOULD show their history as part of the survivor, MAY drop its own copy once that history is shown there, and MUST answer `GET knock/{knockId}` for a knock that named the merged conversation with the survivor as `conversation`.
+
 ## 2. Envelope
 
 <!-- schema: event; vector: events.json/cases/0/finalEvent -->

@@ -12,6 +12,17 @@
 
 종류는 `hail.conversation.create`에서 정하고 바꿀 수 없다.
 
+### 1.1 두 주체 사이의 `direct` 대화는 하나
+
+두 주체 사이에 살아 있는 `direct` 대화는 많아야 하나다. 누가 먼저 연락했는지, 어느 서버가 호스트인지와 상관없다. 허가에는 방향이 있지만(issuer, grantee, agent) `direct` 대화에는 방향이 없다. 그래서 같은 두 주체 사이의 두 방향 허가는 같은 대화로 이어진다.
+
+1. `direct` 대화는 `hail.conversation.tombstone`이 올라오기 전까지 살아 있다. 그 대화의 쌍은 만든 주체와 그 주체가 초대한 다른 주체 하나이고, 초대받은 주체가 아직 들어오지 않았거나 나갔어도 같다.
+2. 서버는 `direct` 대화를 만들기 전에, 자기가 호스트인 대화와 사본을 가진 대화 가운데 같은 쌍의 살아 있는 `direct` 대화가 있는지 찾아야 한다(MUST). 있으면 새로 만들지 않고 그 대화를 쓴다. 받아들인 노크는 노크 상태의 `conversation`에 그 대화를 적고([08](08-access-control.md#3-노크)), 쌍 가운데 나간 주체가 있으면 다시 초대한다.
+3. 서버가 같은 쌍의 살아 있는 `direct` 대화를 둘 이상 가지게 되면 하나로 합친다. 두 서버가 같은 때에 노크를 받아들였거나 초안 5 전에 만들어진 대화가 그런 경우다. 남는 대화는 `hail.conversation.create`의 `originTs`가 가장 작은 대화이고, 시각이 같으면 대화 ID를 바이트로 비교해 작은 쪽이다.
+4. 남지 않는 대화의 호스트는 둘을 다 가지게 되는 대로 남는 대화를 `successor`로, `reason`을 `"merged"`로 한 `hail.conversation.tombstone`을 그 대화를 만든 주체 이름으로 올려야 한다(MUST). 그 대화에 끝 상태가 아닌 일이 있으면 그 일이 끝날 때까지 기다린다.
+5. 합쳐진 대화에는 더 이상 이벤트가 들어가지 않는다. 호스트는 합침 tombstone 뒤의 모든 이벤트를 `HAIL_FORBIDDEN`으로 거절하고, 보낸 쪽은 `successor`에서 이어 간다. 호스트는 그 대화의 `GET conversations/{id}/events`와 `state`는 계속 답한다.
+6. 합침 tombstone을 받은 서버는 서명된 이벤트를 그대로 둔다. 이벤트는 원래 대화 ID를 그대로 가지고 다시 순서가 매겨지지 않는다. 그 기록은 남는 대화의 일부로 보여 주는 것이 좋고(SHOULD), 거기서 보여 주게 되면 자기 사본은 지워도 된다(MAY). 합쳐진 대화를 적었던 노크의 `GET knock/{knockId}`에는 `conversation`에 남는 대화를 적어 답해야 한다(MUST).
+
 ## 2. 봉투
 
 <!-- schema: event; vector: events.json/cases/0/finalEvent -->

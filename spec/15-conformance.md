@@ -4,7 +4,7 @@
 
 | Level | A server at this level MUST | Typical use |
 |---|---|---|
-| Hail Core | Discovery and `resolve` ([04](04-discovery.md)); server keys and request signatures ([05](05-identity-keys.md)); `direct` and `task` conversations as host and as participant ([06](06-conversations.md)); tasks ([07](07-tasks.md)); contact policy, knock, grants, chains, budgets ([08](08-access-control.md)); all endpoints in [09](09-federation-api.md); the card extension and A2A entry point ([10](10-a2a-binding.md)); all codes in [14](14-errors.md) | Any homeserver |
+| Hail Core | Discovery and `resolve` ([04](04-discovery.md)); server keys and request signatures ([05](05-identity-keys.md)); `direct` and `task` conversations as host and as participant, with one `direct` conversation per pair and the merge tombstone ([06](06-conversations.md)); tasks ([07](07-tasks.md)); contact policy, knock, grants, chains, budgets ([08](08-access-control.md)); all endpoints in [09](09-federation-api.md); the card extension and A2A entry point ([10](10-a2a-binding.md)); all codes in [14](14-errors.md) | Any homeserver |
 | Hail Group | Hail Core, plus `group` conversations with config, invite, remove, redaction by the creator, `historyVisibility` and tombstones | Team and community servers |
 | Hail Bridge | Hail Core, plus bare A2A peers and local agents with badges ([11](11-bridges.md)) | Servers that front existing agents |
 

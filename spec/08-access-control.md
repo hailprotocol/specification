@@ -68,7 +68,7 @@ A knock asks the owner of the target for access.
 | `decline` | `declined`, `answer: decline` | Nothing |
 | `block` | `declined`, `answer: decline` | Nothing, and future knocks and events from the sender are dropped |
 
-After an accepted knock, the target server SHOULD invite the sender into a conversation (`hail.member` invite) and include its ID as `conversation` in the knock status.
+After an accepted knock, the target server SHOULD put the sender in a `direct` conversation with the target and include its ID as `conversation` in the knock status. It MUST use the live `direct` conversation of that pair if there is one, whichever way it was started, and otherwise creates one and invites the sender (`hail.member` invite) ([06](06-conversations.md#11-one-direct-conversation-per-pair)). The grant keeps the direction; the conversation does not.
 
 <!-- schema: knock-status -->
 ```json

@@ -68,7 +68,7 @@
 | `decline` | `declined`, `answer: decline` | 없음 |
 | `block` | `declined`, `answer: decline` | 없음. 그리고 이후 그쪽의 노크와 이벤트는 버린다 |
 
-노크를 받아들였으면 대상 서버는 보낸 쪽을 대화에 초대하고(`hail.member` invite) 그 대화 ID를 노크 상태의 `conversation`에 넣는 것이 좋다(SHOULD).
+노크를 받아들였으면 대상 서버는 보낸 쪽을 대상과의 `direct` 대화에 두고 그 대화 ID를 노크 상태의 `conversation`에 넣는 것이 좋다(SHOULD). 그 쌍의 살아 있는 `direct` 대화가 있으면 어느 쪽에서 시작했든 그 대화를 써야 하고(MUST), 없을 때만 새로 만들어 보낸 쪽을 초대한다(`hail.member` invite)([06](06-conversations.md#11-두-주체-사이의-direct-대화는-하나)). 방향은 허가에 남고 대화에는 남지 않는다.
 
 <!-- schema: knock-status -->
 ```json

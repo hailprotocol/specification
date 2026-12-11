@@ -2,6 +2,18 @@
 
 Changes to the Hail Core 1.0 draft. The numbers in brackets point to the decisions in [spec/00-overview.md](spec/00-overview.md#8-open-questions).
 
+## Draft 5 (2026-12-12)
+
+A `direct` conversation now belongs to its pair of principals, not to the direction of a grant. Draft 4 said only that an accepted knock invites the sender into a conversation, so a pair that knocked both ways ended up with two conversations. Draft 5 reuses the live one and says how two that already exist become one. Nothing signed or hashed changed, so `vectors/` is the same as in draft 4.
+
+### Changed
+
+| Where | Change | Effect on implementations |
+|---|---|---|
+| [06](spec/06-conversations.md#11-one-direct-conversation-per-pair), [08](spec/08-access-control.md#3-knock) | Two principals have at most one live `direct` conversation. Before creating one, a server MUST look for a live one of the same pair among the conversations it hosts or holds, and an accepted knock names that one. [35] | Hosts look up a conversation by its pair of principal IDs before creating one. |
+| [06](spec/06-conversations.md#11-one-direct-conversation-per-pair) | Two or more live `direct` conversations of one pair merge: the earliest `hail.conversation.create` survives, then the smaller ID. The host of each other one posts `hail.conversation.tombstone` with `reason` `"merged"` once no task in it is running, then refuses events with `HAIL_FORBIDDEN`. Receivers keep the signed events, show them as part of the survivor, and answer old knocks with the survivor. [36] | Servers that host a losing conversation tombstone it; every server follows a merge tombstone. |
+| [15](spec/15-conformance.md#1-levels) | Hail Core covers the pair rule and the merge tombstone for `direct` conversations; tombstones of `group` conversations stay in Hail Group. | Core servers handle a tombstone in `direct` conversations. |
+
 ## Draft 4 (2026-12-11)
 
 A handle is the name people read; the principal ID is the identity. Draft 3 already reserved an old handle for 90 days and answered `resolve` on it with `HAIL_HANDLE_MOVED`, but a peer that had seen the old handle had no way to learn the new one. Draft 4 adds a signed handle update and says who may speak for a principal. The signed card in `vectors/card-signature.json` gains `handleChangedTs` and is signed again; nothing else in `vectors/` changed.
