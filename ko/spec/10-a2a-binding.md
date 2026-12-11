@@ -10,6 +10,7 @@
 |---|---|---|
 | `principalId` | 예 | 바뀌지 않는 ID([02](02-identifiers.md)) |
 | `handle` | 예 | 지금 핸들 |
+| `handleChangedTs` | 예 | 주체가 `handle`을 받은 시각, 그 홈서버 시계 기준. 만든 시각이거나 마지막 이름 바꾸기의 `changedTs`([09](09-federation-api.md#6-핸들-갱신)) |
 | `kind` | 예 | `person`, `agent`, `service` |
 | `owner` | `kind`가 `agent`면 | 주인의 주체 ID |
 | `contactPolicy` | 예 | [08](08-access-control.md#2-연락-정책) |
@@ -51,6 +52,7 @@
         "params": {
           "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
           "handle": "@krisamin.assistant:ara.ax",
+          "handleChangedTs": 1796623200000,
           "kind": "agent",
           "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
           "contactPolicy": "knock",
@@ -81,7 +83,7 @@
   "signatures": [
     {
       "protected": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0",
-      "signature": "SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ"
+      "signature": "k3dblToMhfY_0mtIWjivWakIprBtQVvrhPz6-wr32vucopy_nVvNksEgAkM5ENs5sBqfCE-XL_ae4vTENe5cCg"
     }
   ]
 }

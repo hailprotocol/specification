@@ -27,6 +27,7 @@
           "params": {
             "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
             "handle": "@krisamin.assistant:ara.ax",
+            "handleChangedTs": 1796623200000,
             "kind": "agent",
             "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
             "contactPolicy": "knock",
@@ -61,9 +62,9 @@
     "typ": "JOSE"
   },
   "protected": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0",
-  "canonicalPayload": "{\"capabilities\":{\"extensions\":[{\"description\":\"Hail address, owner and contact policy.\",\"params\":{\"contactPolicy\":\"knock\",\"handle\":\"@krisamin.assistant:ara.ax\",\"kind\":\"agent\",\"owner\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"principalId\":\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\",\"publicSkills\":[\"schedule.find-time\"]},\"required\":false,\"uri\":\"https://hailprotocol.org/ext/v1\"}],\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Personal assistant agent of @krisamin:ara.ax.\",\"name\":\"krisamin's assistant\",\"provider\":{\"organization\":\"ara\",\"url\":\"https://ara.ax\"},\"skills\":[{\"description\":\"Finds a free slot in the owner's calendar.\",\"id\":\"schedule.find-time\",\"name\":\"Find a meeting time\",\"tags\":[\"calendar\",\"scheduling\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"HTTP+JSON\",\"protocolVersion\":\"1.0\",\"url\":\"https://ara.ax/_hail/a2a/v1/%40~01M950J338ES2G6NS1AGTJ8DD5%3Aara.ax\"}],\"version\":\"1.0.7\"}",
-  "signingInput": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0.eyJjYXBhYmlsaXRpZXMiOnsiZXh0ZW5zaW9ucyI6W3siZGVzY3JpcHRpb24iOiJIYWlsIGFkZHJlc3MsIG93bmVyIGFuZCBjb250YWN0IHBvbGljeS4iLCJwYXJhbXMiOnsiY29udGFjdFBvbGljeSI6Imtub2NrIiwiaGFuZGxlIjoiQGtyaXNhbWluLmFzc2lzdGFudDphcmEuYXgiLCJraW5kIjoiYWdlbnQiLCJvd25lciI6IkB-MDFNOTQ0VlEwMEZCTlBTV0JURjBOMzcxOVM6YXJhLmF4IiwicHJpbmNpcGFsSWQiOiJAfjAxTTk1MEozMzhFUzJHNk5TMUFHVEo4REQ1OmFyYS5heCIsInB1YmxpY1NraWxscyI6WyJzY2hlZHVsZS5maW5kLXRpbWUiXX0sInJlcXVpcmVkIjpmYWxzZSwidXJpIjoiaHR0cHM6Ly9oYWlscHJvdG9jb2wub3JnL2V4dC92MSJ9XSwic3RyZWFtaW5nIjp0cnVlfSwiZGVmYXVsdElucHV0TW9kZXMiOlsidGV4dC9wbGFpbiJdLCJkZWZhdWx0T3V0cHV0TW9kZXMiOlsidGV4dC9wbGFpbiJdLCJkZXNjcmlwdGlvbiI6IlBlcnNvbmFsIGFzc2lzdGFudCBhZ2VudCBvZiBAa3Jpc2FtaW46YXJhLmF4LiIsIm5hbWUiOiJrcmlzYW1pbidzIGFzc2lzdGFudCIsInByb3ZpZGVyIjp7Im9yZ2FuaXphdGlvbiI6ImFyYSIsInVybCI6Imh0dHBzOi8vYXJhLmF4In0sInNraWxscyI6W3siZGVzY3JpcHRpb24iOiJGaW5kcyBhIGZyZWUgc2xvdCBpbiB0aGUgb3duZXIncyBjYWxlbmRhci4iLCJpZCI6InNjaGVkdWxlLmZpbmQtdGltZSIsIm5hbWUiOiJGaW5kIGEgbWVldGluZyB0aW1lIiwidGFncyI6WyJjYWxlbmRhciIsInNjaGVkdWxpbmciXX1dLCJzdXBwb3J0ZWRJbnRlcmZhY2VzIjpbeyJwcm90b2NvbEJpbmRpbmciOiJIVFRQK0pTT04iLCJwcm90b2NvbFZlcnNpb24iOiIxLjAiLCJ1cmwiOiJodHRwczovL2FyYS5heC9faGFpbC9hMmEvdjEvJTQwfjAxTTk1MEozMzhFUzJHNk5TMUFHVEo4REQ1JTNBYXJhLmF4In1dLCJ2ZXJzaW9uIjoiMS4wLjcifQ",
-  "signature": "SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ",
+  "canonicalPayload": "{\"capabilities\":{\"extensions\":[{\"description\":\"Hail address, owner and contact policy.\",\"params\":{\"contactPolicy\":\"knock\",\"handle\":\"@krisamin.assistant:ara.ax\",\"handleChangedTs\":1796623200000,\"kind\":\"agent\",\"owner\":\"@~01M944VQ00FBNPSWBTF0N3719S:ara.ax\",\"principalId\":\"@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax\",\"publicSkills\":[\"schedule.find-time\"]},\"required\":false,\"uri\":\"https://hailprotocol.org/ext/v1\"}],\"streaming\":true},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"description\":\"Personal assistant agent of @krisamin:ara.ax.\",\"name\":\"krisamin's assistant\",\"provider\":{\"organization\":\"ara\",\"url\":\"https://ara.ax\"},\"skills\":[{\"description\":\"Finds a free slot in the owner's calendar.\",\"id\":\"schedule.find-time\",\"name\":\"Find a meeting time\",\"tags\":[\"calendar\",\"scheduling\"]}],\"supportedInterfaces\":[{\"protocolBinding\":\"HTTP+JSON\",\"protocolVersion\":\"1.0\",\"url\":\"https://ara.ax/_hail/a2a/v1/%40~01M950J338ES2G6NS1AGTJ8DD5%3Aara.ax\"}],\"version\":\"1.0.7\"}",
+  "signingInput": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0.eyJjYXBhYmlsaXRpZXMiOnsiZXh0ZW5zaW9ucyI6W3siZGVzY3JpcHRpb24iOiJIYWlsIGFkZHJlc3MsIG93bmVyIGFuZCBjb250YWN0IHBvbGljeS4iLCJwYXJhbXMiOnsiY29udGFjdFBvbGljeSI6Imtub2NrIiwiaGFuZGxlIjoiQGtyaXNhbWluLmFzc2lzdGFudDphcmEuYXgiLCJoYW5kbGVDaGFuZ2VkVHMiOjE3OTY2MjMyMDAwMDAsImtpbmQiOiJhZ2VudCIsIm93bmVyIjoiQH4wMU05NDRWUTAwRkJOUFNXQlRGME4zNzE5UzphcmEuYXgiLCJwcmluY2lwYWxJZCI6IkB-MDFNOTUwSjMzOEVTMkc2TlMxQUdUSjhERDU6YXJhLmF4IiwicHVibGljU2tpbGxzIjpbInNjaGVkdWxlLmZpbmQtdGltZSJdfSwicmVxdWlyZWQiOmZhbHNlLCJ1cmkiOiJodHRwczovL2hhaWxwcm90b2NvbC5vcmcvZXh0L3YxIn1dLCJzdHJlYW1pbmciOnRydWV9LCJkZWZhdWx0SW5wdXRNb2RlcyI6WyJ0ZXh0L3BsYWluIl0sImRlZmF1bHRPdXRwdXRNb2RlcyI6WyJ0ZXh0L3BsYWluIl0sImRlc2NyaXB0aW9uIjoiUGVyc29uYWwgYXNzaXN0YW50IGFnZW50IG9mIEBrcmlzYW1pbjphcmEuYXguIiwibmFtZSI6ImtyaXNhbWluJ3MgYXNzaXN0YW50IiwicHJvdmlkZXIiOnsib3JnYW5pemF0aW9uIjoiYXJhIiwidXJsIjoiaHR0cHM6Ly9hcmEuYXgifSwic2tpbGxzIjpbeyJkZXNjcmlwdGlvbiI6IkZpbmRzIGEgZnJlZSBzbG90IGluIHRoZSBvd25lcidzIGNhbGVuZGFyLiIsImlkIjoic2NoZWR1bGUuZmluZC10aW1lIiwibmFtZSI6IkZpbmQgYSBtZWV0aW5nIHRpbWUiLCJ0YWdzIjpbImNhbGVuZGFyIiwic2NoZWR1bGluZyJdfV0sInN1cHBvcnRlZEludGVyZmFjZXMiOlt7InByb3RvY29sQmluZGluZyI6IkhUVFArSlNPTiIsInByb3RvY29sVmVyc2lvbiI6IjEuMCIsInVybCI6Imh0dHBzOi8vYXJhLmF4L19oYWlsL2EyYS92MS8lNDB-MDFNOTUwSjMzOEVTMkc2TlMxQUdUSjhERDUlM0FhcmEuYXgifV0sInZlcnNpb24iOiIxLjAuNyJ9",
+  "signature": "k3dblToMhfY_0mtIWjivWakIprBtQVvrhPz6-wr32vucopy_nVvNksEgAkM5ENs5sBqfCE-XL_ae4vTENe5cCg",
   "signedCard": {
     "name": "krisamin's assistant",
     "description": "Personal assistant agent of @krisamin:ara.ax.",
@@ -89,6 +90,7 @@
           "params": {
             "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
             "handle": "@krisamin.assistant:ara.ax",
+            "handleChangedTs": 1796623200000,
             "kind": "agent",
             "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
             "contactPolicy": "knock",
@@ -119,7 +121,7 @@
     "signatures": [
       {
         "protected": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0",
-        "signature": "SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ"
+        "signature": "k3dblToMhfY_0mtIWjivWakIprBtQVvrhPz6-wr32vucopy_nVvNksEgAkM5ENs5sBqfCE-XL_ae4vTENe5cCg"
       }
     ]
   }

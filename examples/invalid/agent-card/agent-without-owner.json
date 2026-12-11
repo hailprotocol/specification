@@ -23,6 +23,7 @@
         "params": {
           "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
           "handle": "@krisamin.assistant:ara.ax",
+          "handleChangedTs": 1796623200000,
           "kind": "agent",
           "contactPolicy": "knock",
           "publicSkills": [

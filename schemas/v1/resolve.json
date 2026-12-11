@@ -5,6 +5,7 @@
   "type": "object",
   "required": [
     "handle",
+    "handleChangedTs",
     "principalId",
     "kind",
     "cardUrl"
@@ -12,6 +13,9 @@
   "properties": {
     "handle": {
       "$ref": "common.json#/$defs/handle"
+    },
+    "handleChangedTs": {
+      "$ref": "common.json#/$defs/ts"
     },
     "principalId": {
       "$ref": "common.json#/$defs/principalId"

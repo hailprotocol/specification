@@ -93,7 +93,7 @@ Sending:
 
 1. The homeserver of the principal MUST send a handle update for every rename, including each agent handle renamed together with its owner, to every other server that holds the principal by its own records: the other side of every grant and knock from or to the principal, and every server with a member in a conversation that the principal is a member of.
 2. It MUST record the updates in the same step as the rename, so that a crash cannot lose them, and deliver them with the retries of Section 4.
-3. `changedTs` is the time of the rename. A later rename of the same principal MUST carry a larger `changedTs`.
+3. `changedTs` is the time of the rename by the homeserver's clock. A later rename of the same principal MUST carry a larger `changedTs`, and from then on the card and `resolve` answers carry it as `handleChangedTs`.
 4. The request is signed like every other federation request ([05](05-identity-keys.md#3-request-signatures)). There is no second signature: the signature of the server in `Hail-Origin` is what makes the update its word.
 
 Receiving, after the eight checks of [05](05-identity-keys.md#31-verification-order), in this order:
@@ -108,4 +108,4 @@ Receiving, after the eight checks of [05](05-identity-keys.md#31-verification-or
 
 In steps 5 to 7 the answer is 200 with the body `{}`. A repeated or late update is therefore harmless, and the sender learns nothing about what the receiver keeps. The receiver finds the principal by its principal ID only; it MUST NOT look up the old handle, and `previousHandle` is for display, so an update still applies when the receiver missed an earlier rename. Grants, memberships, events and every other record stay keyed by the principal ID and do not change.
 
-A server that was unreachable for the whole retry window, or that meets the principal later, catches up from the card or a `resolve` answer ([02](02-identifiers.md#3-handles)).
+A server that was unreachable for the whole retry window, or that meets the principal later, catches up from the card or a `resolve` answer, comparing their `handleChangedTs` like a `changedTs` ([02](02-identifiers.md#3-handles)). Times from the receiver's own clock are never compared with `changedTs`.

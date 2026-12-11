@@ -43,6 +43,7 @@ Signature: hail=:<base64 signature>:
 ```json
 {
   "handle": "@jeamxn.assistant:example.com",
+  "handleChangedTs": 1796536800000,
   "principalId": "@~01M996Y7N38PR21BYY870PFZ44:example.com",
   "kind": "agent",
   "cardUrl": "https://hail.example.com/_hail/federation/v1/principals/%40~01M996Y7N38PR21BYY870PFZ44%3Aexample.com/card"

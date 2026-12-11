@@ -215,6 +215,7 @@ const card = {
         params: {
           principalId: P.assistant,
           handle: "@krisamin.assistant:ara.ax",
+          handleChangedTs: 1796623200000,
           kind: "agent",
           owner: P.owner,
           contactPolicy: "knock",

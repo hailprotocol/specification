@@ -1,0 +1,9 @@
+{
+  "uri": "https://hailprotocol.org/ext/v1",
+  "params": {
+    "principalId": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
+    "handle": "@krisamin:ara.ax",
+    "kind": "person",
+    "contactPolicy": "contacts"
+  }
+}

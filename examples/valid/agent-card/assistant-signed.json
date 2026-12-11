@@ -23,6 +23,7 @@
         "params": {
           "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
           "handle": "@krisamin.assistant:ara.ax",
+          "handleChangedTs": 1796623200000,
           "kind": "agent",
           "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
           "contactPolicy": "knock",
@@ -53,7 +54,7 @@
   "signatures": [
     {
       "protected": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0",
-      "signature": "SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ"
+      "signature": "k3dblToMhfY_0mtIWjivWakIprBtQVvrhPz6-wr32vucopy_nVvNksEgAkM5ENs5sBqfCE-XL_ae4vTENe5cCg"
     }
   ]
 }

@@ -10,6 +10,7 @@ The extension URI is `https://hailprotocol.org/ext/v1`. A card declares it once 
 |---|---|---|
 | `principalId` | Yes | Permanent ID ([02](02-identifiers.md)) |
 | `handle` | Yes | Current handle |
+| `handleChangedTs` | Yes | When the principal got `handle`, by the clock of its homeserver: creation, or `changedTs` of the last rename ([09](09-federation-api.md#6-handle-updates)) |
 | `kind` | Yes | `person`, `agent` or `service` |
 | `owner` | If `kind` is `agent` | Principal ID of the owner |
 | `contactPolicy` | Yes | [08](08-access-control.md#2-contact-policy) |
@@ -51,6 +52,7 @@ The card below is signed with the server key of `ara.ax` following A2A v1.0 Sect
         "params": {
           "principalId": "@~01M950J338ES2G6NS1AGTJ8DD5:ara.ax",
           "handle": "@krisamin.assistant:ara.ax",
+          "handleChangedTs": 1796623200000,
           "kind": "agent",
           "owner": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
           "contactPolicy": "knock",
@@ -81,7 +83,7 @@ The card below is signed with the server key of `ara.ax` following A2A v1.0 Sect
   "signatures": [
     {
       "protected": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYXJhLmF4I2VkMjU1MTk6MjAyNmEiLCJ0eXAiOiJKT1NFIn0",
-      "signature": "SooDQTBLDSAXRqVv9brvM5XBVu4JmQl6zTbEY6iDlKfneeJStmeg1HRDilCQ4rjMAOWDeX0SYKpE5J2KFjy1CQ"
+      "signature": "k3dblToMhfY_0mtIWjivWakIprBtQVvrhPz6-wr32vucopy_nVvNksEgAkM5ENs5sBqfCE-XL_ae4vTENe5cCg"
     }
   ]
 }

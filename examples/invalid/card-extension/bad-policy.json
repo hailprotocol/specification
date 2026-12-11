@@ -3,6 +3,7 @@
   "params": {
     "principalId": "@~01M944VQ00FBNPSWBTF0N3719S:ara.ax",
     "handle": "@krisamin:ara.ax",
+    "handleChangedTs": 1796536800000,
     "kind": "person",
     "contactPolicy": "everyone"
   }
